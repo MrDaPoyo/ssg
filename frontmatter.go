@@ -3,9 +3,16 @@ package main
 import (
 	"regexp"
 	"strings"
+	"time"
 )
 
 var frontmatterRx = regexp.MustCompile(`(?m)^---\s*(?:\n|$)([^\-]*?)(?:\n$|---)`)
+
+type Frontmatter struct {
+	Title     string ``
+	Tags      []string
+	CreatedAt time.Time
+}
 
 // returns key:value
 func parseFrontmatter(input string) map[string]string {

@@ -10,7 +10,7 @@ import (
 )
 
 const CONTENT_DIR = "./content"
-const UNTITLED = "Untitled rambling."
+const UNTITLED_POST = "Untitled rambling."
 
 func main() {
 	dir, err := os.ReadDir(CONTENT_DIR)
@@ -60,8 +60,14 @@ func loadPosts(dir []os.DirEntry) ([]Post, error) {
 		}
 
 		fm := parseFrontmatter(string(data))
+
+		var title string = fm["title"] 
+		if title == "" {
+			title = UNTITLED_POST
+		}
+		
 		files = append(files, Post{
-			Title: fm["title"],
+			Title: title,
 		})
 	}
 
