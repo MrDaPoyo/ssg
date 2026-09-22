@@ -6,7 +6,6 @@ import (
 	"log"
 	"os"
 	"path"
-	"time"
 )
 
 const CONTENT_DIR = "./content"
@@ -45,10 +44,8 @@ func main() {
 }
 
 type Post struct {
-	Title     string
-	Content   string
-	CreatedAt time.Time
-	Tags      []string
+	Frontmatter Frontmatter
+	Content     string
 }
 
 func loadPosts(dir []os.DirEntry) ([]Post, error) {
@@ -61,14 +58,14 @@ func loadPosts(dir []os.DirEntry) ([]Post, error) {
 
 		fm := parseFrontmatter(string(data))
 
-		var title string = fm["title"] 
-		if title == "" {
-			title = UNTITLED_POST
-		}
-		
 		files = append(files, Post{
-			Title: title,
+			Frontmatter: fm,
+			Content:     string(data), // TODO: strip frontmatter
 		})
+	}
+
+	for _, file := range files {
+		fmt.Println(file.Frontmatter.Title)
 	}
 
 	return files, nil
