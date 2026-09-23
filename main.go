@@ -65,7 +65,7 @@ func loadPosts(dir []os.DirEntry) ([]Post, error) {
 	}
 
 	for _, file := range files {
-		fmt.Println(file.Frontmatter.Title)
+		fmt.Printf("Parsed: '%s'\n", file.Frontmatter.Title)
 	}
 
 	return files, nil

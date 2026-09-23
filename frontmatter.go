@@ -1,13 +1,10 @@
 package main
 
 import (
-	"log"
-	"regexp"
+	"fmt"
 	"strings"
 	"time"
 )
-
-var frontmatterRx = regexp.MustCompile(`(?m)^---\s*(?:\n|$)([^\-]*?)(?:\n$|---)`)
 
 type Frontmatter struct {
 	Title     string
@@ -20,13 +17,17 @@ func setValue(f *Frontmatter, key string, value string) {
 	case "title":
 		f.Title = value
 	case "tags":
-		f.Tags = strings.Split(value, ",")
-	case "timestamp":
-		timestamp, err := time.Parse("DD/MM/YY", value)
-		if err != nil {
-			log.Println("Invalid timestamp")
+		tags := strings.Split(value, ",")
+		for _, tag := range tags {
+			f.Tags = append(f.Tags, strings.TrimSpace(tag))
 		}
-		f.CreatedAt = timestamp
+	case "timestamp":
+		timestamp, err := time.Parse("2-1-2006", value)
+		if err != nil {
+			fmt.Printf("Invalid timestamp in post '%s': %s\n", f.Title, err)
+		} else {
+			f.CreatedAt = timestamp
+		}
 	}
 }
 
@@ -34,10 +35,11 @@ func setValue(f *Frontmatter, key string, value string) {
 func parseFrontmatter(input string) Frontmatter {
 	var frontmatter Frontmatter
 
-	frontmatterRaw := strings.Trim(frontmatterRx.FindString(input), "---\n") // remove ---
-	// I could probably use regex a single time instead of looping
-	for line := range strings.Lines(frontmatterRaw) {
-		matches := strings.Split(line, ":") // split (but might have a space)
+	// the frontmatter content is the middle part
+	content := strings.SplitN(input, "---\n", 3)
+
+	for line := range strings.Lines(content[1]) {
+		matches := strings.SplitN(line, ":", 2) // split (but might have a space)
 
 		if len(matches) == 2 {
 			key := strings.ToLower(matches[0])

@@ -8,7 +8,7 @@ To run, `go run ./src`
 ```md
 ---
 title: Cookie dough manufacturing.
-created_at: (DD/MM/YY timestamp)
+timestamp: DD-MM-YY
 tags: example,another example,lol
 ---
 
