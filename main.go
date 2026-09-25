@@ -9,6 +9,7 @@ import (
 )
 
 const CONTENT_DIR = "./content"
+const OUTPUT_DIR = "./_dist"
 const UNTITLED_POST = "Untitled rambling."
 
 func main() {
