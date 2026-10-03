@@ -57,11 +57,12 @@ func loadPosts(dir []os.DirEntry) ([]Post, error) {
 			log.Printf("whoops. something went wrong while attempting to get info from %s: %s\n", file.Name(), err)
 		}
 
-		fm := parseFrontmatter(string(data))
+		content, frontmatter := splitFrontmatter(string(data))
+		parsedFrontmatter := parseFrontmatter(frontmatter)
 
 		files = append(files, Post{
-			Frontmatter: fm,
-			Content:     string(data), // TODO: strip frontmatter
+			Frontmatter: parsedFrontmatter,
+			Content:     content,
 		})
 	}
 
