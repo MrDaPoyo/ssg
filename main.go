@@ -71,7 +71,7 @@ func loadPosts(dir []os.DirEntry) ([]Post, error) {
 		if title == "" {
 			fmt.Printf("Parsed an untitled post\n")
 		} else {
-			fmt.Printf("Parsed: '%s'\n", file.Frontmatter.Title)
+			fmt.Printf("Parsed '%s'\n", file.Frontmatter.Title)
 		}
 	}
 
