@@ -6,6 +6,7 @@ import (
 	"github.com/gomarkdown/markdown/parser"
 )
 
+// converts markdown into HTML.
 func mdToHtml(input []byte) []byte {
 	extensions := parser.CommonExtensions | parser.AutoHeadingIDs | parser.NoEmptyLineBeforeBlock
 	p := parser.NewWithExtensions(extensions)

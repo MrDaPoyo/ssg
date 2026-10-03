@@ -1,7 +1,6 @@
 package main
 
 import (
-	"errors"
 	"fmt"
 	"log"
 	"os"
@@ -13,26 +12,11 @@ const OUTPUT_DIR = "./_dist"
 const UNTITLED_POST = "Untitled rambling."
 
 func main() {
-	dir, err := os.ReadDir(CONTENT_DIR)
-	if err != nil {
-		if !errors.Is(err, os.ErrNotExist) {
-			log.Panic(err)
-		}
+	srcDir := EnsureDir(CONTENT_DIR)
+	// distDir := EnsureDir(OUTPUT_DIR)
+	EnsureDir(OUTPUT_DIR)
 
-		fmt.Printf("Your %s folder does not exist yet. Creating one for you... ", CONTENT_DIR)
-		err := os.Mkdir("./content", os.ModePerm)
-		if err != nil {
-			log.Panic(err)
-		}
-		fmt.Print("Done!\n")
-
-		dir, err = os.ReadDir(CONTENT_DIR)
-		if err != nil {
-			log.Panic(err) // it's over
-		}
-	}
-
-	posts, err := loadPosts(dir)
+	posts, err := loadPosts(srcDir)
 	if err != nil {
 		log.Panic(err)
 	}
@@ -40,13 +24,17 @@ func main() {
 	if len(posts) == 0 {
 		fmt.Printf("No posts could be found at %s\n", CONTENT_DIR)
 	} else {
-		// convert to html
+		for i, post := range posts {
+			post.Html = mdToHtml(post.Content)
+			os.WriteFile(path.Join(OUTPUT_DIR, fmt.Sprint(i)+".html"), post.Html, os.ModePerm)
+		}
 	}
 }
 
 type Post struct {
 	Frontmatter Frontmatter
-	Content     string
+	Content     []byte // markdown
+	Html        []byte // html
 }
 
 func loadPosts(dir []os.DirEntry) ([]Post, error) {
@@ -62,7 +50,7 @@ func loadPosts(dir []os.DirEntry) ([]Post, error) {
 
 		files = append(files, Post{
 			Frontmatter: parsedFrontmatter,
-			Content:     content,
+			Content:     []byte(content),
 		})
 	}
 
