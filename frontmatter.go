@@ -35,6 +35,12 @@ func setValue(f *Frontmatter, key string, value string) {
 func splitFrontmatter(input string) (content, frontmatter string) {
 	// the frontmatter content is the middle part
 	splits := strings.SplitN(input, "---\n", 3)
+
+	// no frontmatter
+	if len(splits) < 2 {
+		return input, ""
+	}
+
 	frontmatter = splits[1]
 	content = strings.TrimSpace(splits[2]) // trim leading newline
 
