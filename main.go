@@ -5,6 +5,8 @@ import (
 	"log"
 	"os"
 	"path"
+	"path/filepath"
+	"strings"
 )
 
 const CONTENT_DIR = "./content"
@@ -24,14 +26,16 @@ func main() {
 	if len(posts) == 0 {
 		fmt.Printf("No posts could be found at %s\n", CONTENT_DIR)
 	} else {
-		for i, post := range posts {
+		for _, post := range posts {
 			post.Html = mdToHtml(post.Content)
-			os.WriteFile(path.Join(OUTPUT_DIR, fmt.Sprint(i)+".html"), post.Html, os.ModePerm)
+			filenameNoExt := strings.TrimSuffix(post.Filename, filepath.Ext(post.Filename))
+			os.WriteFile(path.Join(OUTPUT_DIR, filenameNoExt)+".html", post.Html, os.ModePerm)
 		}
 	}
 }
 
 type Post struct {
+	Filename    string // only the name
 	Frontmatter Frontmatter
 	Content     []byte // markdown
 	Html        []byte // html
@@ -40,7 +44,8 @@ type Post struct {
 func loadPosts(dir []os.DirEntry) ([]Post, error) {
 	var files []Post
 	for _, file := range dir {
-		data, err := os.ReadFile(path.Join(CONTENT_DIR, file.Name()))
+		fileName := file.Name()
+		data, err := os.ReadFile(path.Join(CONTENT_DIR, fileName))
 		if err != nil {
 			log.Printf("whoops. something went wrong while attempting to get info from %s: %s\n", file.Name(), err)
 		}
@@ -49,6 +54,7 @@ func loadPosts(dir []os.DirEntry) ([]Post, error) {
 		parsedFrontmatter := parseFrontmatter(frontmatter)
 
 		files = append(files, Post{
+			Filename:    file.Name(),
 			Frontmatter: parsedFrontmatter,
 			Content:     []byte(content),
 		})
