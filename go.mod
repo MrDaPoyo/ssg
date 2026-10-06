@@ -1,4 +1,4 @@
-module poyossg
+module ssg
 
 go 1.27.1
 
