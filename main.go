@@ -14,7 +14,7 @@ const OUTPUT_DIR = "./_dist"
 const UNTITLED_POST = "Untitled rambling."
 
 func main() {
-	srcDir := EnsureDir(CONTENT_DIR)
+	srcDir := EnsureDir(CONTENT_DIR, true)
 	// distDir := EnsureDir(OUTPUT_DIR)
 	ClearDir(OUTPUT_DIR)
 

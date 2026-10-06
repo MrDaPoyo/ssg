@@ -7,7 +7,8 @@ import (
 	"os"
 )
 
-func EnsureDir(path string) []os.DirEntry {
+// ensure a directory exists at a given path. Output toggles whether or not it tells the user a new directory will be created.
+func EnsureDir(path string, output bool) []os.DirEntry {
 	dir, err := os.ReadDir(path)
 	if err != nil {
 		if !errors.Is(err, os.ErrNotExist) {
@@ -36,5 +37,5 @@ func ClearDir(path string) {
 	if err == nil { // error means "doesn't exist". Permissions shouldnt be an issue.
 		os.RemoveAll(path)
 	}
-	EnsureDir(path)
+	EnsureDir(path, false)
 }
