@@ -16,7 +16,7 @@ const UNTITLED_POST = "Untitled rambling."
 func main() {
 	srcDir := EnsureDir(CONTENT_DIR)
 	// distDir := EnsureDir(OUTPUT_DIR)
-	EnsureDir(OUTPUT_DIR)
+	ClearDir(OUTPUT_DIR)
 
 	posts, err := loadPosts(srcDir)
 	if err != nil {

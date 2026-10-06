@@ -28,3 +28,13 @@ func EnsureDir(path string) []os.DirEntry {
 	}
 	return dir
 }
+
+// removes all files and subdirectories in the given path.
+// if the directory does not exist, it creates a new one.
+func ClearDir(path string) {
+	_, err := os.ReadDir(path)
+	if err == nil { // error means "doesn't exist". Permissions shouldnt be an issue.
+		os.RemoveAll(path)
+	}
+	EnsureDir(path)
+}
