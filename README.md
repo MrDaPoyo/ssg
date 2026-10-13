@@ -15,3 +15,12 @@ tags: example,another example,lol
 # Cookies
 blah *blah* **blah**
 ```
+
+## Configuration.
+To set the admin password, run: 
+
+```sh
+go run . --set-password "PasswordHere_1234"
+```
+
+It will be saved to the `.env`.

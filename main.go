@@ -1,6 +1,7 @@
 package main
 
 import (
+	"flag"
 	"fmt"
 	"log"
 	"os"
@@ -14,6 +15,18 @@ const OUTPUT_DIR = "./_dist"
 const UNTITLED_POST = "Untitled rambling."
 
 func main() {
+	newAdminPassword := flag.String("set-password", "", "Sets the admin password and hashes it into the .envz.")
+	flag.Parse()
+
+	if *newAdminPassword != "" {
+		passwordHash := HashPassword([]byte(*newAdminPassword))
+
+		SaveKeyToEnv(PASSWORD_HASH, string(passwordHash))
+		fmt.Printf("Hashed your password. '%s'. DO NOT SHARE IT.\n", passwordHash)
+
+		os.Exit(0)
+	}
+
 	srcDir := EnsureDir(CONTENT_DIR, true)
 	// distDir := EnsureDir(OUTPUT_DIR)
 	ClearDir(OUTPUT_DIR)
