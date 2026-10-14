@@ -24,3 +24,6 @@ go run . --set-password "PasswordHere_1234"
 ```
 
 It will be saved to the `.env`.
+
+## Todo:
+- [ ] Per-post password.
