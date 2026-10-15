@@ -27,6 +27,13 @@ func main() {
 		os.Exit(0)
 	}
 
+	env := LoadEnv()
+
+	if len(env.PasswordHash) == 0 {
+		fmt.Println("Please set a password using '--set-password \"<password here>\"'. It'll be hashed and saved into the .env.")
+		os.Exit(0)
+	}
+
 	srcDir := EnsureDir(CONTENT_DIR, true)
 	// distDir := EnsureDir(OUTPUT_DIR)
 	ClearDir(OUTPUT_DIR)
