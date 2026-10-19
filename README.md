@@ -1,9 +1,17 @@
-# PoyoSSG v2
+# PoyoSSG v2.
 This repo contains the hybrid SSG powering my personal website.
+Licensed under AGPLv3. <3
 
-To run, `go run ./src`
+To run, `go run .`
 
-`content/` contains the blogposts. Blogposts are markdown with a frontmatter formatted as such:
+## Structure:
+- `content/` contains the Markdown-written blogposts. 
+- `static/` has arbitrary resources (such as images, fonts, etc.) that will be copied into `_dist/static/`, maintaining the original folder structure.
+- `layouts/` is where the templates for each page in the website are.
+- `_dist` is the final output. A folder containing the static website inside. 
+
+## Blogposts.
+Blogposts are markdown with a frontmatter formatted as such:
 
 ```md
 ---
