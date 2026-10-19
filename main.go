@@ -1,6 +1,7 @@
 package main
 
 import (
+	"errors"
 	"flag"
 	"fmt"
 	"log"
@@ -43,7 +44,11 @@ func main() {
 	if staticDir != nil {
 		err := os.CopyFS(path.Join(OUTPUT_DIR, STATIC_DIR), staticDir)
 		if err != nil {
-			log.Println("Failed to copy the 'static' folder: " + err.Error())
+			if errors.Is(err, os.ErrNotExist) {
+				fmt.Println("! Missing a 'static' folder.")
+			} else {
+				fmt.Println("! Failed to copy the 'static' folder: " + err.Error())
+			}
 		}
 	}
 
@@ -53,7 +58,7 @@ func main() {
 	}
 
 	if len(posts) == 0 {
-		fmt.Printf("No posts could be found at %s\n", CONTENT_DIR)
+		fmt.Printf("! No posts could be found at %s\n", CONTENT_DIR)
 	} else {
 		for _, post := range posts {
 			post.Html = mdToHtml(post.Content)
@@ -76,7 +81,7 @@ func loadPosts(dir []os.DirEntry) ([]Post, error) {
 		fileName := file.Name()
 		data, err := os.ReadFile(path.Join(CONTENT_DIR, fileName))
 		if err != nil {
-			log.Printf("whoops. something went wrong while attempting to get info from %s: %s\n", file.Name(), err)
+			fmt.Printf("! whoops. something went wrong while attempting to get info from %s: %s\n", file.Name(), err)
 		}
 
 		content, frontmatter := splitFrontmatter(string(data))
@@ -91,10 +96,11 @@ func loadPosts(dir []os.DirEntry) ([]Post, error) {
 
 	for _, file := range files {
 		title := file.Frontmatter.Title
+		face := RandomFaceAndGesture()
 		if title == "" {
-			fmt.Printf("Parsed an untitled post\n")
+			fmt.Printf("%s Parsed an untitled post\n", face)
 		} else {
-			fmt.Printf("Parsed '%s'\n", file.Frontmatter.Title)
+			fmt.Printf("%s Parsed '%s'\n", face, file.Frontmatter.Title)
 		}
 	}
 
