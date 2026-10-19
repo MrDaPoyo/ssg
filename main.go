@@ -40,8 +40,8 @@ func main() {
 	ClearDir(OUTPUT_DIR)
 
 	staticDir := os.DirFS(STATIC_DIR)
-	if staticDir == nil {
-		err := os.CopyFS(STATIC_DIR, staticDir)
+	if staticDir != nil {
+		err := os.CopyFS(path.Join(OUTPUT_DIR, STATIC_DIR), staticDir)
 		if err != nil {
 			log.Println("Failed to copy the 'static' folder: " + err.Error())
 		}
