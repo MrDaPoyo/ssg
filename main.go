@@ -12,10 +12,11 @@ import (
 
 const CONTENT_DIR = "./content"
 const OUTPUT_DIR = "./_dist"
+const STATIC_DIR = "./static"
 const UNTITLED_POST = "Untitled rambling."
 
 func main() {
-	newAdminPassword := flag.String("set-password", "", "Sets the admin password and hashes it into the .envz.")
+	newAdminPassword := flag.String("set-password", "", "Sets the admin password and hashes it into the .env.")
 	flag.Parse()
 
 	if *newAdminPassword != "" {
@@ -37,6 +38,14 @@ func main() {
 	srcDir := EnsureDir(CONTENT_DIR, true)
 	// distDir := EnsureDir(OUTPUT_DIR)
 	ClearDir(OUTPUT_DIR)
+
+	staticDir := os.DirFS(STATIC_DIR)
+	if staticDir == nil {
+		err := os.CopyFS(STATIC_DIR, staticDir)
+		if err != nil {
+			log.Println("Failed to copy the 'static' folder: " + err.Error())
+		}
+	}
 
 	posts, err := loadPosts(srcDir)
 	if err != nil {
