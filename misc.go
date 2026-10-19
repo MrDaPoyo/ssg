@@ -15,7 +15,10 @@ func EnsureDir(path string, output bool) []os.DirEntry {
 			log.Panic(err)
 		}
 
-		fmt.Printf("The '%s' directory does not exist yet. Creating it for you... ", path)
+		if output {
+			fmt.Printf("The '%s' directory does not exist yet. Creating it for you... ", path)
+		}
+		
 		err := os.Mkdir(path, os.ModePerm)
 		if err != nil {
 			log.Panic(err)
