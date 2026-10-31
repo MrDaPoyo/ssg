@@ -35,3 +35,12 @@ It will be saved to the `.env`.
 
 ## Todo:
 - [ ] Per-post password.
+- [ ] Layouts.
+- [ ] Pages.
+- Posts:
+    - [ ] Strangers are my favourite kind of people.
+    - [ ] The non-verbal conversation guy.
+    - [ ] Missing characters from words.
+    - [ ] Linux on a PS3.
+    - [ ] Fighting Movistar.
+    - [ ] Mozfest.
