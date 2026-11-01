@@ -37,6 +37,7 @@ It will be saved to the `.env`.
 - [ ] Per-post password.
 - [ ] Layouts.
 - [ ] Pages.
+    - [ ] Interactive view of my laptop's stickers.
 - Posts:
     - [ ] Strangers are my favourite kind of people.
     - [ ] The non-verbal conversation guy.
