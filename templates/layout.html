@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>~poy.ooo</title>
+        <meta name="description" content="When was the last time you lied down and watched the clouds pass by?">
+    </head>
+    <body>
+        <header>
+            <ul>
+                <li><a href="/">About</a></li>
+                <li><a href="/projects">Art</a></li>
+                <li><a href="/writing">Wisdom</a></li>
+                <li><a href="/wisdom">Ask me anything</a></li>
+            </ul>
+            <div>
+                <h1>Poyo</h1>
+                <p id="random-quote">{{block "quote" .}}<i>I'm doing le thinking...</i>{{end}}</p>
+            </div>
+        </header>
+        <main>{{block "content" .}}{{end}}</main>
+        <footer>
+            <hr>
+            <p>2026 - AGPLv3</p>
+        </footer>
+    </body>
+</html>

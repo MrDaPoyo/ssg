@@ -1,0 +1,179 @@
+<h2>I found you!</h2>
+<p>Now it's your turn to find me.</p>
+
+<style>
+    .board {
+        position: relative;
+        width: min(100%, calc(85vh * 1.5239));
+    }
+
+    .board img {
+        width: 100%;
+        display: block;
+        border-radius: 10px;
+    }
+
+    .board svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+    }
+
+    .s {
+        fill: transparent;
+        cursor: pointer;
+        transition: fill .15s;
+    }
+
+    .s:hover,
+    .s:focus {
+        fill: rgba(41, 240, 137, 0.28);
+        stroke: #29f0d9;
+        stroke-width: 3;
+        vector-effect: non-scaling-stroke;
+        outline: none;
+    }
+
+    .tip {
+        position: absolute;
+        pointer-events: none;
+        background: rgba(0, 0, 0, .85);
+        color: white;
+        padding: 4px 8px;
+        border-radius: 6px;
+        font-size: 14px;
+        white-space: nowrap;
+    }
+
+    .card {
+        position: absolute;
+        left: 5px;
+        bottom: 5px;
+        max-width: min(360px, calc(100% - 24px));
+        background: white;
+        color: black;
+        padding: 14px 16px; /* fixme later */
+        border-radius: 10px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, .4);
+    }
+
+    .card h2, .card p {
+        margin-block: 0;
+    }
+
+    .card button {
+        position: absolute;
+        top: 6px;
+        right: 8px;
+        border: 0;
+        background: none;
+        font-size: 20px;
+        cursor: pointer;
+    }
+
+    [hidden] {
+        display: none !important;
+    }
+</style>
+<div class="board">
+    <img src="file:///home/poyo/code/cms/static/img/thinkpad_stickers.png" alt="My laptop with stickers">
+    <svg viewBox="0 0 957 628" xmlns="http://www.w3.org/2000/svg">
+        <polygon class="s" points="33,497 186,449 131,309 3,354 4,413" tabindex="0" role="button"
+            aria-label="Docs or it didn&#39;t happen!" data-title="Docs or it didn&#39;t happen!"
+            data-note="Origin is unsure, I picked it up after I quickly presentated Farga." data-link="" />
+        <rect class="s" x="79" y="229" width="189" height="41" tabindex="0" role="button" aria-label="Radicle"
+            data-title="Radicle" data-note="It&#39;s a decentralized Git forge." data-link="" />
+        <circle class="s" cx="228" cy="88" r="59" tabindex="0" role="button" aria-label="Permacomputing Barcelona"
+            data-title="Permacomputing Barcelona" data-note="A sticker from my fellow permies!" data-link="" />
+        <rect class="s" x="273" y="5" width="155" height="95" tabindex="0" role="button"
+            aria-label="Open Source is People" data-title="Open Source is People"
+            data-note="A sticker from the OSI picked up at the same place as the docs sticker." data-link="" />
+        <circle class="s" cx="143" cy="114" r="38" tabindex="0" role="button" aria-label="Little NFC tag"
+            data-title="Little NFC tag" data-note="Contains my website :3" data-link="" />
+        <polygon class="s" points="276,104 489,88 484,68 546,66 554,129 284,156" tabindex="0" role="button"
+            aria-label="Mozilla!" data-title="Mozilla!" data-note="Very cool people, given to me by a Mozilla employee."
+            data-link="" />
+        <polygon class="s" points="274,260 296,331 203,341 199,316 53,330 43,288 79,265 134,268" tabindex="0"
+            role="button" aria-label="Otari.ai" data-title="Otari.ai"
+            data-note="OpenRouter, but actually open (made by Mozilla.ai)" data-link="" />
+        <polygon class="s" points="283,264 429,251 431,202 383,177 383,209 361,196 273,189 236,222" tabindex="0"
+            role="button" aria-label="High Seas" data-title="High Seas"
+            data-note="My first Hack Club YSWS (You Ship, We Ship). Got me into backend programming!" data-link="" />
+        <rect class="s" x="423" y="3" width="155" height="73" tabindex="0" role="button"
+            aria-label="Viquipédia Catalana" data-title="Viquipédia Catalana"
+            data-note="Gifted to me by the lords of the Catalan Wikipedia! (fun fact: Catalan was the first language to which Wikipedia was translated)"
+            data-link="" />
+        <polygon class="s" points="43,94 126,46 148,73 73,126" tabindex="0" role="button" aria-label="ThinkPad"
+            data-title="ThinkPad" data-note="Fancy OEM sticker, the little dot blinks when sleeping or charging."
+            data-link="" />
+        <circle class="s" cx="771" cy="44" r="84" tabindex="0" role="button" aria-label="Wikipedia Globe"
+            data-title="Wikipedia Globe" data-note="Generic Wikipedia sticker given to me by a Wikipedia editor."
+            data-link="" />
+        <rect class="s" x="666" y="106" width="113" height="118" tabindex="0" role="button"
+            aria-label="Macondo Capybara" data-title="Macondo Capybara"
+            data-note="The mascot of Macondo, another Hack Club YSWS." data-link="" />
+        <polygon class="s" points="41,293 6,283 6,203 129,198 124,231 78,231 78,270" tabindex="0" role="button"
+            aria-label="Glory to Hack Club!" data-title="Glory to Hack Club!"
+            data-note="One of the first stickers I ever got." data-link="" />
+        <polygon class="s" points="548,69 554,128 589,124 588,148 654,143 703,93 698,1 583,6 583,69" tabindex="0"
+            role="button" aria-label="Firefox fixing the internet" data-title="Firefox fixing the internet"
+            data-note="Gifted to me by a friend. I originally rejected it but she made me change my mind."
+            data-link="" />
+        <circle class="s" cx="243" cy="153" r="21" tabindex="0" role="button" aria-label="Fedora" data-title="Fedora"
+            data-note="I don&#39;t even like Fedora" data-link="" />
+        <polygon class="s" points="16,55 84,13 113,50 38,90" tabindex="0" role="button" aria-label="Googly eyes"
+            data-title="Googly eyes"
+            data-note="Got them from a Zine-making workshop I did not attend. Michael was there!" data-link="" />
+        <polygon class="s" points="36,92 71,131 99,109 104,139 143,161 113,204 78,209 41,194" tabindex="0" role="button"
+            aria-label="My sticker!" data-title="My sticker!" data-note="Jon drew it for my a very long while ago. RIP."
+            data-link="" />
+        <polygon class="s" points="281,265 511,242 516,279 284,302" tabindex="0" role="button"
+            aria-label="I &lt;3 the open web" data-title="I &lt;3 the open web" data-note="Basically me."
+            data-link="" />
+        <polygon class="s" points="321,196 336,150 583,131 586,175 424,195 376,176 379,201" tabindex="0" role="button"
+            aria-label="AI X Design" data-title="AI X Design" data-note="Michael gave it to me." data-link="" />
+        <polygon class="s"
+            points="138,186 179,129 223,148 223,173 266,176 273,146 331,156 308,193 266,193 241,226 199,226 179,199"
+            tabindex="0" role="button" aria-label="FSFe" data-title="FSFe"
+            data-note="Free Software Foundation, Europe edition!" data-link="" />
+        <polygon class="s" points="129,194 178,195 196,232 121,240" tabindex="0" role="button"
+            aria-label="Little scared Heidi." data-title="Little scared Heidi."
+            data-note="A raccoon who&#39;s a Hack Club mascot." data-link="" />
+    </svg>
+    <div class="tip" hidden></div>
+    <div class="card" hidden><button aria-label="Close">&times;</button>
+        <h2></h2>
+        <p></p><a target="_blank" rel="noopener">Open link</a>
+    </div>
+</div>
+<script>
+    const board = document.querySelector('.board');
+    const tip = board.querySelector('.tip'), card = board.querySelector('.card');
+
+    function show(el) {
+        card.querySelector('h2').textContent = el.dataset.title || 'Untitled';
+        card.querySelector('p').textContent = el.dataset.note;
+        const a = card.querySelector('a');
+        a.hidden = !el.dataset.link;
+        a.href = el.dataset.link || '#';
+        card.hidden = false;
+    }
+
+    board.querySelectorAll('.s').forEach(el => {
+        el.addEventListener('mousemove', e => {
+            const r = board.getBoundingClientRect();
+            tip.textContent = el.dataset.title;
+            tip.hidden = !el.dataset.title;
+            tip.style.left = (e.clientX - r.left + 12) + 'px';
+            tip.style.top = (e.clientY - r.top + 12) + 'px';
+        });
+        el.addEventListener('mouseleave', () => tip.hidden = true);
+        el.addEventListener('click', () => show(el));
+        el.addEventListener('keydown', e => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(el); }
+        });
+    });
+    card.querySelector('button').onclick = () => card.hidden = true;
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') card.hidden = true; });
+</script>
