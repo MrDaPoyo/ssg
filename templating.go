@@ -2,6 +2,7 @@ package main
 
 import (
 	"errors"
+	"log"
 	"os"
 	"path/filepath"
 	"strings"
@@ -15,8 +16,15 @@ var ErrExistingTemplate = errors.New("There already is a template with that name
 // holds the name of the template (no extension) and also the parsed template, merged with its layout.
 type TemplateMap map[string]*template.Template
 
+// fancy wrapper.
+func FuncMap(posts []Post) template.FuncMap {
+	return template.FuncMap{
+		"Posts": func() any { return posts },
+	}
+}
+
 // loads all templates in a given directory into a map.
-func LoadTemplates(dir string) (TemplateMap, error) {
+func LoadTemplates(dir string, funcMap template.FuncMap) (TemplateMap, error) {
 	base, err := template.ParseFiles(filepath.Join(dir, baseTemplate))
 	if err != nil {
 		return nil, err
@@ -30,8 +38,9 @@ func LoadTemplates(dir string) (TemplateMap, error) {
 	templates := make(TemplateMap)
 	for _, file := range files {
 		// clone the base for every template so they don't overwrite themselves.
-		clone, err := base.Clone()
+		clone, err := base.Funcs(funcMap).Clone()
 		if err != nil {
+			log.Print("err here")
 			return nil, err
 		}
 
@@ -55,11 +64,11 @@ func LoadTemplates(dir string) (TemplateMap, error) {
 }
 
 // render and write a template to disk.
-func RenderTemplate(t *template.Template, outPath string, data any) error {
+func RenderTemplate(t *template.Template, funcMap template.FuncMap, outPath string, data any) error {
 	f, err := os.Create(outPath) // file
 	if err != nil {
 		return err
 	}
 	defer f.Close()
-	return t.Execute(f, data)
+	return t.Funcs(funcMap).Execute(f, data)
 }

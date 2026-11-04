@@ -63,7 +63,7 @@ func main() {
 	}
 
 	if len(posts) == 0 {
-		fmt.Printf("! No posts could be found at %s\n", CONTENT_DIR)
+		fmt.Printf("! No posts were found at %s\n", CONTENT_DIR)
 	}
 
 	fmt.Println("!! Website generated! :3 !!")
@@ -77,22 +77,6 @@ type Post struct {
 }
 
 func loadPosts(dir []os.DirEntry) ([]Post, error) {
-	templates, err := LoadTemplates(TEMPLATE_DIR)
-	if err != nil {
-		log.Panic(err)
-	}
-
-	// render standalone pages; "post" is just a template for blog posts
-	for name, t := range templates {
-		if name == "post" {
-			continue
-		}
-
-		if err := RenderTemplate(t, path.Join(OUTPUT_DIR, name+".html"), nil); err != nil {
-			log.Panic(err)
-		}
-	}
-
 	var posts []Post
 	for _, post := range dir {
 		fileName := post.Name()
@@ -119,9 +103,28 @@ func loadPosts(dir []os.DirEntry) ([]Post, error) {
 		})
 	}
 
+	funcMap := FuncMap(posts)
+
+	templates, err := LoadTemplates(TEMPLATE_DIR, funcMap)
+	if err != nil {
+		log.Panic(err)
+	}
+
+	// render standalone pages; "post" is just a template for blog posts
+	for name, t := range templates {
+		if name == "post" {
+			continue
+		}
+
+		if err := RenderTemplate(t, funcMap, path.Join(OUTPUT_DIR, name+".html"), nil); err != nil {
+			log.Panic(err)
+		}
+	}
+
 	postsPath := path.Join(OUTPUT_DIR, POSTS_URL_PATH)
 	EnsureDir(postsPath, false)
 
+	// render posts
 	for _, post := range posts {
 		post.Html = mdToHtml(post.Content)
 		filenameNoExt := strings.TrimSuffix(post.Filename, filepath.Ext(post.Filename))
@@ -135,7 +138,7 @@ func loadPosts(dir []os.DirEntry) ([]Post, error) {
 		}
 
 		// render as html AND save to disk.
-		if err := RenderTemplate(templates[POST_TEMPLATE], path.Join(postsPath, filenameNoExt)+".html", data); err != nil {
+		if err := RenderTemplate(templates[POST_TEMPLATE], funcMap, path.Join(postsPath, filenameNoExt)+".html", data); err != nil {
 			log.Panic(err)
 		}
 	}
