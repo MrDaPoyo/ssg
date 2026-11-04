@@ -1,3 +1,4 @@
+{{define "content"}}
 <h2>I found you!</h2>
 <p>Now it's your turn to find me.</p>
 
@@ -177,3 +178,4 @@
     card.querySelector('button').onclick = () => card.hidden = true;
     document.addEventListener('keydown', e => { if (e.key === 'Escape') card.hidden = true; });
 </script>
+{{end}}

@@ -4,6 +4,7 @@ import (
 	"errors"
 	"flag"
 	"fmt"
+	"html/template"
 	"log"
 	"os"
 	"path"
@@ -12,9 +13,13 @@ import (
 )
 
 const CONTENT_DIR = "./content"
+const TEMPLATE_DIR = "./templates"
+const POST_TEMPLATE = "post"
 const OUTPUT_DIR = "./_dist"
 const STATIC_DIR = "./static"
 const UNTITLED_POST = "Untitled rambling."
+
+const POSTS_URL_PATH = "posts"
 
 func main() {
 	newAdminPassword := flag.String("set-password", "", "Sets the admin password and hashes it into the .env.")
@@ -59,13 +64,9 @@ func main() {
 
 	if len(posts) == 0 {
 		fmt.Printf("! No posts could be found at %s\n", CONTENT_DIR)
-	} else {
-		for _, post := range posts {
-			post.Html = mdToHtml(post.Content)
-			filenameNoExt := strings.TrimSuffix(post.Filename, filepath.Ext(post.Filename))
-			os.WriteFile(path.Join(OUTPUT_DIR, filenameNoExt)+".html", post.Html, os.ModePerm)
-		}
 	}
+
+	fmt.Println("!! Website generated! :3 !!")
 }
 
 type Post struct {
@@ -76,33 +77,68 @@ type Post struct {
 }
 
 func loadPosts(dir []os.DirEntry) ([]Post, error) {
-	var files []Post
-	for _, file := range dir {
-		fileName := file.Name()
+	templates, err := LoadTemplates(TEMPLATE_DIR)
+	if err != nil {
+		log.Panic(err)
+	}
+
+	// render standalone pages; "post" is just a template for blog posts
+	for name, t := range templates {
+		if name == "post" {
+			continue
+		}
+
+		if err := RenderTemplate(t, path.Join(OUTPUT_DIR, name+".html"), nil); err != nil {
+			log.Panic(err)
+		}
+	}
+
+	var posts []Post
+	for _, post := range dir {
+		fileName := post.Name()
 		data, err := os.ReadFile(path.Join(CONTENT_DIR, fileName))
 		if err != nil {
-			fmt.Printf("! whoops. something went wrong while attempting to get info from %s: %s\n", file.Name(), err)
+			fmt.Printf("! whoops. something went wrong while attempting to get info from %s: %s\n", post.Name(), err)
 		}
 
 		content, frontmatter := splitFrontmatter(string(data))
 		parsedFrontmatter := parseFrontmatter(frontmatter)
 
-		files = append(files, Post{
-			Filename:    file.Name(),
+		title := parsedFrontmatter.Title
+		face := RandomFaceAndGesture()
+		if title == "" {
+			fmt.Printf("%s Parsed an untitled post\n", face)
+		} else {
+			fmt.Printf("%s Parsed '%s'\n", face, title)
+		}
+
+		posts = append(posts, Post{
+			Filename:    post.Name(),
 			Frontmatter: parsedFrontmatter,
 			Content:     []byte(content),
 		})
 	}
 
-	for _, file := range files {
-		title := file.Frontmatter.Title
-		face := RandomFaceAndGesture()
-		if title == "" {
-			fmt.Printf("%s Parsed an untitled post\n", face)
-		} else {
-			fmt.Printf("%s Parsed '%s'\n", face, file.Frontmatter.Title)
+	postsPath := path.Join(OUTPUT_DIR, POSTS_URL_PATH)
+	EnsureDir(postsPath, false)
+
+	for _, post := range posts {
+		post.Html = mdToHtml(post.Content)
+		filenameNoExt := strings.TrimSuffix(post.Filename, filepath.Ext(post.Filename))
+
+		data := struct {
+			Post
+			Body template.HTML
+		}{
+			post,
+			template.HTML(post.Html),
+		}
+
+		// render as html AND save to disk.
+		if err := RenderTemplate(templates[POST_TEMPLATE], path.Join(postsPath, filenameNoExt)+".html", data); err != nil {
+			log.Panic(err)
 		}
 	}
 
-	return files, nil
+	return posts, nil
 }

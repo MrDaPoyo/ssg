@@ -7,7 +7,7 @@ To run, `go run .`
 ## Structure:
 - `content/` contains the Markdown-written blogposts. 
 - `static/` has arbitrary resources (such as images, fonts, etc.) that will be copied into `_dist/static/`, maintaining the original folder structure.
-- `layouts/` is where the templates for each page in the website are.
+- `templates/` is where the templates for each page in the website are.
 - `_dist` is the final output. A folder containing the static website inside. 
 
 ## Blogposts.
