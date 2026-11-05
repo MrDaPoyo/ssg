@@ -19,7 +19,7 @@ type TemplateMap map[string]*template.Template
 // fancy wrapper.
 func FuncMap(posts []Post) template.FuncMap {
 	return template.FuncMap{
-		"Posts": func() any { return posts },
+		"Posts": func() []Post { return posts },
 	}
 }
 

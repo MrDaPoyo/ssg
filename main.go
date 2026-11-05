@@ -70,7 +70,7 @@ func main() {
 }
 
 type Post struct {
-	Filename    string // only the name
+	Filename    string // only the name, no extension
 	Frontmatter Frontmatter
 	Content     []byte // markdown
 	Html        []byte // html
@@ -97,12 +97,13 @@ func loadPosts(dir []os.DirEntry) ([]Post, error) {
 		}
 
 		posts = append(posts, Post{
-			Filename:    post.Name(),
+			Filename:    strings.TrimSuffix(post.Name(), filepath.Ext(post.Name())),
 			Frontmatter: parsedFrontmatter,
 			Content:     []byte(content),
 		})
 	}
 
+	// allows templates to access fancy functions (such as a list of posts.)
 	funcMap := FuncMap(posts)
 
 	templates, err := LoadTemplates(TEMPLATE_DIR, funcMap)
