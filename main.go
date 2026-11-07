@@ -20,13 +20,16 @@ const STATIC_DIR = "./static"
 const UNTITLED_POST = "Untitled rambling."
 
 const POSTS_URL_PATH = "posts"
+const DEFAULT_PORT = 8080
 
 func main() {
-	newAdminPassword := flag.String("set-password", "", "Sets the admin password and hashes it into the .env.")
+	newPasswordFlag := flag.String("set-password", "", "Sets the admin password and hashes it into the .env.")
+	serveFlag := flag.Bool("serve", false, "Serve the generated website at localhost. Set port with --port")
+	portFlag := flag.Uint("port", DEFAULT_PORT, "Port to serve the website at. If set, --serve is also assumed to be true.")
 	flag.Parse()
 
-	if *newAdminPassword != "" {
-		passwordHash := HashPassword([]byte(*newAdminPassword))
+	if *newPasswordFlag != "" {
+		passwordHash := HashPassword([]byte(*newPasswordFlag))
 
 		SaveKeyToEnv(PASSWORD_HASH, string(passwordHash))
 		fmt.Printf("Hashed your password. '%s'. DO NOT SHARE IT.\n", passwordHash)
@@ -67,6 +70,11 @@ func main() {
 	}
 
 	fmt.Println("!! Website generated! :3 !!")
+
+	if *serveFlag || *portFlag != DEFAULT_PORT {
+		fmt.Printf("!! Serving website at http://localhost:%v\n", *portFlag)
+		log.Fatal(Serve(OUTPUT_DIR, *portFlag))
+	}
 }
 
 type Post struct {

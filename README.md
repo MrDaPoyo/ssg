@@ -2,7 +2,10 @@
 This repo contains the hybrid SSG powering my personal website.
 Licensed under AGPLv3. <3
 
-To run, `go run .`
+## Usage.
+- To generate the website, run `go run .`
+- To generate AND serve the website, run `go run . --serve`
+- To generate AND serve the website at a given port, run either `go run . --serve --port {port here}` or `go run . --port {port here}` directly.
 
 ## Structure:
 - `content/` contains the Markdown-written blogposts. 
@@ -37,11 +40,11 @@ It will be saved to the `.env`.
 - [ ] Per-post password.
 - [ ] Layouts.
 - [ ] Pages.
-    - [ ] Interactive view of my laptop's stickers.
+    - [x] Interactive view of my laptop's stickers.
 - Posts:
     - [ ] Strangers are my favourite kind of people.
     - [ ] The non-verbal conversation guy.
     - [ ] Missing characters from words.
     - [ ] Linux on a PS3.
     - [ ] Fighting Movistar.
-    - [ ] Mozfest.
+    - [x] Mozfest.
