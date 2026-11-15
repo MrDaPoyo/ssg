@@ -26,6 +26,7 @@ func main() {
 	newPasswordFlag := flag.String("set-password", "", "Sets the admin password and hashes it into the .env.")
 	serveFlag := flag.Bool("serve", false, "Serve the generated website at localhost. Set port with --port")
 	portFlag := flag.Uint("port", DEFAULT_PORT, "Port to serve the website at. If set, --serve is also assumed to be true.")
+	liveFlag := flag.Bool("live", false, "Live preview: serve the website, rebuild on file changes and auto-reload the browser. Implies --serve.")
 	flag.Parse()
 
 	if *newPasswordFlag != "" {
@@ -44,8 +45,44 @@ func main() {
 		os.Exit(0)
 	}
 
+	live := *liveFlag
+	serve := *serveFlag || *portFlag != DEFAULT_PORT || live
+
+	Build()
+
+	if serve {
+		var reload *Reloader
+		if live {
+			reload = NewReloader()
+			go Watch([]string{CONTENT_DIR, TEMPLATE_DIR, STATIC_DIR}, func() {
+				if err := safeBuild(); err != nil {
+					fmt.Printf("! Rebuild failed: %v\n", err)
+					return
+				}
+				fmt.Println("!! Rebuilt. Reloading...")
+				reload.Trigger()
+			})
+			fmt.Println("!! Live preview enabled: watching content, templates and static.")
+		}
+		fmt.Printf("!! Serving website at http://localhost:%v\n", *portFlag)
+		log.Fatal(Serve(OUTPUT_DIR, *portFlag, reload))
+	}
+}
+
+// safeBuild runs Build, turning panics (bad template, etc.) into errors so the live server survives.
+func safeBuild() (err error) {
+	defer func() {
+		if r := recover(); r != nil {
+			err = fmt.Errorf("%v", r)
+		}
+	}()
+	Build()
+	return nil
+}
+
+// generate the whole website into OUTPUT_DIR.
+func Build() {
 	srcDir := EnsureDir(CONTENT_DIR, true)
-	// distDir := EnsureDir(OUTPUT_DIR)
 	ClearDir(OUTPUT_DIR)
 
 	staticDir := os.DirFS(STATIC_DIR)
@@ -70,11 +107,6 @@ func main() {
 	}
 
 	fmt.Println("!! Website generated! :3 !!")
-
-	if *serveFlag || *portFlag != DEFAULT_PORT {
-		fmt.Printf("!! Serving website at http://localhost:%v\n", *portFlag)
-		log.Fatal(Serve(OUTPUT_DIR, *portFlag))
-	}
 }
 
 type Post struct {

@@ -6,6 +6,7 @@ Licensed under AGPLv3. <3
 - To generate the website, run `go run .`
 - To generate AND serve the website, run `go run . --serve`
 - To generate AND serve the website at a given port, run either `go run . --serve --port {port here}` or `go run . --port {port here}` directly.
+- For a live preview (rebuilds on changes to `content/`, `templates/` and `static/`, and auto-reloads the browser), run `go run . --live`.
 
 ## Structure:
 - `content/` contains the Markdown-written blogposts. 
