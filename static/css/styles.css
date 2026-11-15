@@ -1,0 +1,33 @@
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    background: #093d59;
+    color: lightblue;
+}
+
+body {
+    padding: 10px;
+}
+
+a {
+    color: rgb(100, 216, 255);
+}
+
+header {
+    display: flex;
+    gap: 10px;
+
+    ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    div>* {
+        margin: 0;
+    }
+}
