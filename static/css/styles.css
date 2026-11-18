@@ -1,3 +1,5 @@
+@import "fonts.css";
+
 * {
     box-sizing: border-box;
 }
@@ -11,7 +13,11 @@ body {
 }
 
 body {
+    width: fit-content;
     padding: 10px;
+    font-family: "Alte Haas Grotesk";
+    font-weight: normal;
+    margin-inline: auto;
 }
 
 a {
