@@ -1,7 +1,10 @@
 {{define "content"}}
-<h2>I found you!</h2>
-<p>Now it's your turn to find me.</p>
 <link rel="stylesheet" href="/static/css/laptop.css">
+
+<h2>Hi!</h2>
+<p>I'm Poyo. I program FOSS for fun</p>
+
+<h2>My adventures:</h2>
 <ul class="post-list">
 {{range Posts}}
     <li class="post">
@@ -9,6 +12,8 @@
     </li>
 {{end}}
 </ul>
+
+<h2>Check out my laptop!</h2>
 <div class="board">
     <img src="/static/img/thinkpad_stickers.png" alt="My sticker-covered laptop!">
     <svg viewBox="0 0 957 628" xmlns="http://www.w3.org/2000/svg">
@@ -80,34 +85,66 @@
         <p></p><a target="_blank" rel="noopener">Link</a>
     </div>
 </div>
-<script>
-    const board = document.querySelector('.board');
-    const tip = board.querySelector('.tip'), card = board.querySelector('.card');
+<script src="/static/js/laptop.js"></script>
 
-    function show(el) {
-        card.querySelector('h2').textContent = el.dataset.title || 'Untitled';
-        card.querySelector('p').textContent = el.dataset.note;
-        const a = card.querySelector('a');
-        a.hidden = !el.dataset.link;
-        a.href = el.dataset.link || '#';
-        card.hidden = false;
-    }
+<h2>My creations.</h2>
+    <p>I have made a couple of projects along the years. Here's a selection of my coolest so far:</p>
+    <ul>
+        <li>
+            <p><a href="https://tangled.org/poy.ooo/farga"><strong>★ Farga</strong></a> is a git forge. It's lightweight and has cool features (such as a Hackatime integration). <a href="https://git.poy.ooo">Go check it out!</a></p>
+        </li>
+        <li>
+            <p><strong>★ Indieseas</strong> was an "indie web" search engine that indexed websites based on 88x31 button relations, preventing corporate slop from getting indexed (ish).<br>At its peak, it had over 20k indexed buttons! I'm very proud of this project.</p>
+        </li>
+        <li>
+            <p><strong>★ PoyoWeb</strong> was a static website hosting service. Even though it is now a joke, due to how bad it was, I learned so many things from it.<br>It will always have a special place in my heart &lt;3</p>
+        </li>
+        
+        <li>
+            <p><a href="https://dofi.poy.ooo"><strong>Dofi</strong></a> is a fantasy console I wrote in C using Raylib. It's very buggy but I did learn a lot! Pointers made sense from then onwards.</p>
+        </li>
+        <li>
+            <p><a href="https://github.com/MrDaPoyo/get-rekt-video"><strong>GET REKT!!</strong></a> lets you prank your friends. You send them a link, which returns a customized meme video with publicly available data that looks dangerous.<br>
+            Behind the scenes, it uses FFmpeg to overlay timed text over the meme matching its background song's BPM.</p>
+        </li>
+        <li>
+            <p><a href="https://github.com/MrDaPoyo/pictoroom"><strong>Pictoroom</strong></a> Is a Pictochat clone that works online. Chat with your friends using little drawings.</p>
+        </li>
+    <li>
+            <p><a href="https://tangled.org/poy.ooo/newtab-page"><strong>Glass Jungle Launcher</strong></a> is a Firefox "new tab" replacement. It packs a Hackernews feed and a bookmarks search bar.</p>
+        </li>
+    </ul>
+</section>
+<section class="bangers">
+    <h2>Poyo's curated <em>Certified Bangers</em>&trade; playlist</h2>
+    <ul>
+        <li><a target="_blank" href="https://youtu.be/GmG4X9PGOXs">Jon Lajoie - Everyday Normal Guy 2</a> (10/10 - relatable)</li>
+        <li><a target="_blank" href="https://youtu.be/qQzdAsjWGPg">Frank sinatra - My Way</a> (9.9/10 - The blue-eyed man is at it again)</li>
+        <li><a target="_blank" href="https://youtu.be/gkb7ZlLRfog">Injury Reserve - Three Man Weave</a> (9.8/10 - masterpiece)</li>
+        <li><a target="_blank" href="https://youtu.be/jrL_LzX5wv4">House of Pain - Jump Around</a> (9.8/10 - it reminds me of MODNATION RACERS for some reason)</li>
+        <li><a target="_blank" href="https://youtu.be/3YxaaGgTQYM">Evanescence - Bring Me To Life</a> (9.8/10 - I LOVE IT WHEN THE BEAT DROPS)</li>
+        <li><a target="_blank" href="https://youtu.be/7AjHIIjrC8E">Nujabes - F.I.L.O</a> (9.7/10 - holy shit)</li>
+        <li><a target="_blank" href="https://www.youtube.com/watch?v=xwtdhWltSIg">R.E.M - Losing My Religion</a>(9.7/10 - Did you know it's a <a target="_blank" href="https://archive.is/20120629112031/http://www.nytimes.com/1991/03/13/arts/the-pop-life-122791.html">heartbreak song</a>?)</li>
+        <li><a target="_blank" href="https://www.youtube.com/watch?v=HR4HTtnKhjY">Mountain Brothers - Paperchase</a> (9.7/10 - "f****** CEOs don't see my flow as a business opportunity" bar)</a></li>
+        <li><a target="_blank" href="https://www.youtube.com/watch?v=TXYMMsoTMLQ">Willie Colón - ¿Oh que será?</a> (9.6/10 - It's a beautiful song)</li>
+        <li><a target="_blank" href="https://youtu.be/hrFdHVqgjYQ">Labi Siffre - My Song</a> (9.6/10 - makes me cry on occasions)</li>
+        <li><a target="_blank" href="https://www.youtube.com/watch?v=r8OipmKFDeM">Oasis - Don't Look Back In Anger.</a> (9.6/10 - classic)</li>
+        <li><a href="https://www.youtube.com/watch?v=B95OUKk7alM">Kanye West - Touch The Sky</a> (Solid 9.5/10, the lyrics are pretty ingenius if you <a href="https://genius.com/1523489">search them up</a>)</li>
+        <li><a target="_blank" href="https://www.youtube.com/watch?v=FHItMKMGAjE">QoQinox - Homecoming but the beat is Chicago</a> (9.2/10 - Hear me out)</li>
+        <li><a target="_blank" href="https://youtu.be/NtBOTCiXkoQ">LG Lotus - Turn Me On (LOOPED) </a> (9.3/10 - Best ringtone ever. It's a banger.)</li>
+        <li><a target="_blank" href="https://youtu.be/ZAz3rnLGthg">Kanye West (not ye) - Flashing Lights</a> (9.1/10 - <em>No comment</em>)</li>
+        <li><a target="_blank" href="https://youtu.be/2Jr79SvSLJI">very cool tutorials - Trap Royalty</a> (9/10 - This is how signing the delivery man's form with a crayon feels)</li>
+        <li><a target="_blank" href="https://youtu.be/3JcmQONgXJM">Will Smith - Gettin' Jiggy Wit It</a> (8.8/10 - damn, he got the rhymes)</li>
+        <li><a target="_blank" href="https://youtu.be/vk6014HuxcE">JAY-Z - Empire State of Mind</a> (8.7/10 - "in neew yooowk")</li>
+        <li><a target="_blank" href="https://youtu.be/HuJOVEaOrmw">Hotel Ugly - Shut Up My Mom's Calling</a> (8.6/10 - ring ring)</li>
+    </ul>
+    <h4>Honorary mentions</h4>
+    <ul>
+        <li><a target="_blank" href="https://youtu.be/h4UqMyldS7Q">Ice Cube - It Was a Good Day</a> (8.1/10 - it truly was a good day)</li>
+        <li><a target="_blank" href="https://youtu.be/Ic5vxw3eijY">Estelle + Kanye West - American Boy</a> (8/10)</li>
+        <li><a target="_blank" href="https://youtu.be/9bZkp7q19f0">PSY - Gangnam Style</a> (8/10 - ayyy sexy lady)</li>
+        <li><a href="https://www.youtube.com/watch?v=k0ynTKJZirg">Masayoshi Takanaka - Brasilian Skies</a> (It doesn't feel fair grading this song. It's GOOD! Period.)</li>
+    </ul>
+</section>
 
-    board.querySelectorAll('.s').forEach(el => {
-        el.addEventListener('mousemove', e => {
-            const r = board.getBoundingClientRect();
-            tip.textContent = el.dataset.title;
-            tip.hidden = !el.dataset.title;
-            tip.style.left = (e.clientX - r.left + 12) + 'px';
-            tip.style.top = (e.clientY - r.top + 12) + 'px';
-        });
-        el.addEventListener('mouseleave', () => tip.hidden = true);
-        el.addEventListener('click', () => show(el));
-        el.addEventListener('keydown', e => {
-            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(el); }
-        });
-    });
-    card.querySelector('button').onclick = () => card.hidden = true;
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') card.hidden = true; });
-</script>
 {{end}}

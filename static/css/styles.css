@@ -1,19 +1,29 @@
 @import "fonts.css";
 
+:root {
+    --bg-col: #093d59;
+    --text-col: lightblue;
+    --link-col: #64d8ff;
+}
+
 * {
     box-sizing: border-box;
+}
+
+html {
+    width: 100%;
 }
 
 html,
 body {
     margin: 0;
     padding: 0;
-    background: #093d59;
-    color: lightblue;
+    background: var(--bg-col);
+    color: var(--text-col);
 }
 
 body {
-    width: fit-content;
+    width: 70%;
     padding: 10px;
     font-family: "Alte Haas Grotesk";
     font-weight: normal;
@@ -21,7 +31,7 @@ body {
 }
 
 a {
-    color: rgb(100, 216, 255);
+    color: var(--link-col);
 }
 
 header {

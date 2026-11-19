@@ -1,6 +1,16 @@
 .board {
+    margin-inline: auto;
     position: relative;
     width: min(100%, calc(85vh * 1.5239));
+
+    &:after {
+        content: "What a beautiful machine. Try clicking on the stickers!";
+        margin: 5px;
+        position: absolute;
+        left: 50%;
+        bottom: 5px;
+        transform: translateX(-50%)
+    }
 }
 
 .board img {
@@ -25,7 +35,7 @@
 .s:hover,
 .s:focus {
     fill: rgba(41, 240, 137, 0.28);
-    stroke: #29f0d9;
+    stroke: #29aaf0;
     stroke-width: 3;
     vector-effect: non-scaling-stroke;
     outline: none;
@@ -34,8 +44,8 @@
 .tip {
     position: absolute;
     pointer-events: none;
-    background: rgba(0, 0, 0, .85);
-    color: white;
+    background: var(--bg-col);
+    color: var(--text-col);
     padding: 4px 8px;
     border-radius: 6px;
     font-size: 14px;
@@ -46,13 +56,13 @@
     position: absolute;
     left: 5px;
     bottom: 5px;
+    padding: 8px;
     max-width: min(360px, calc(100% - 24px));
-    background: white;
-    color: black;
-    padding: 14px 16px;
-    /* fixme later */
-    border-radius: 10px;
+    background: var(--bg-col);
+    color: var(--text-col);
+    border-radius: 6px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, .4);
+    z-index: 100;
 }
 
 .card h2,
@@ -62,11 +72,13 @@
 
 .card button {
     position: absolute;
-    top: 6px;
-    right: 8px;
+    top: 4px;
+    right: 6px;
     border: 0;
     background: none;
     font-size: 20px;
+    color: var(--text-col);
+    background-color: var(--bg-col);
     cursor: pointer;
 }
 
