@@ -47,3 +47,48 @@ header {
         margin: 0;
     }
 }
+
+.index-grid {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+        "intro intro"
+        "posts laptop"
+        "creations creations"
+        "bangers bangers";
+    gap: 10px 48px;
+    align-items: start;
+}
+
+.slot.intro {
+    grid-area: intro;
+}
+
+.slot.posts {
+    grid-area: posts;
+}
+
+.slot.laptop {
+    grid-area: laptop;
+}
+
+.slot.creations {
+    grid-area: creations;
+}
+
+.slot.bangers {
+    grid-area: bangers;
+}
+
+@media (max-width: 800px) {
+    .index-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        grid-template-areas:
+            "intro"
+            "posts"
+            "laptop"
+            "creations"
+            "bangers";
+    }
+}

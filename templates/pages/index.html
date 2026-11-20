@@ -1,20 +1,27 @@
 {{define "content"}}
 <link rel="stylesheet" href="/static/css/laptop.css">
 
-<h2>Hi!</h2>
-<p>I'm Poyo. I program FOSS for fun</p>
+<div class="index-grid">
 
-<h2>My adventures:</h2>
-<ul class="post-list">
+<section class="slot intro">
+    <h2>Hi!</h2>
+    <p>I'm Poyo. I program FOSS for fun</p>
+</section>
+
+<section class="slot posts">
+    <h2>My adventures:</h2>
+    <ul class="post-list">
 {{range Posts}}
     <li class="post">
         <a href="/posts/{{.Filename}}.html">{{or .Frontmatter.Title "<i>Untitled post.</i>"}}</a>
     </li>
 {{end}}
 </ul>
+</section>
 
-<h2>Check out my laptop!</h2>
-<div class="board">
+<section class="slot laptop">
+    <h2>Check out my laptop!</h2>
+    <div class="board">
     <img src="/static/img/thinkpad_stickers.png" alt="My sticker-covered laptop!">
     <svg viewBox="0 0 957 628" xmlns="http://www.w3.org/2000/svg">
         <polygon class="s" points="33,497 186,449 131,309 3,354 4,413" tabindex="0" role="button"
@@ -86,7 +93,9 @@
     </div>
 </div>
 <script src="/static/js/laptop.js"></script>
+</section>
 
+<section class="slot creations">
 <h2>My creations.</h2>
     <p>I have made a couple of projects along the years. Here's a selection of my coolest so far:</p>
     <ul>
@@ -115,8 +124,9 @@
         </li>
     </ul>
 </section>
-<section class="bangers">
-    <h2>Poyo's curated <em>Certified Bangers</em>&trade; playlist</h2>
+<section class="slot bangers">
+    <h2>Curated <em>Certified Bangers</em>&trade;</h2>
+    <p>Are you in dire need of bangers to vibe with? Do you prefer humans to algorithms, when it comes to the groove? Don't worry! I've got your back.</p>
     <ul>
         <li><a target="_blank" href="https://youtu.be/GmG4X9PGOXs">Jon Lajoie - Everyday Normal Guy 2</a> (10/10 - relatable)</li>
         <li><a target="_blank" href="https://youtu.be/qQzdAsjWGPg">Frank sinatra - My Way</a> (9.9/10 - The blue-eyed man is at it again)</li>
@@ -147,4 +157,5 @@
     </ul>
 </section>
 
+</div>
 {{end}}
