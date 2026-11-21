@@ -1,400 +1,514 @@
-{{define "title"}}index{{end}}
-{{define "home"}}{{""}}{{end}}
-{{define "head"}}
-	<link rel="stylesheet" href="/static/css/laptop.css" />
-	<script src="/static/js/laptop.js" defer></script>
-{{end}}
-{{define "content"}}
-	<header class="intro" id="top">
-		<h1>•*¨*•.¸¸♬ Next stop: uhm...</h1>
-		<p>Hi there! I'm <i>Poyo</i>.</p>
-		<p>Feel free to sit in front of me, there's no other available seats anyway.</p>
-	</header>
+{{define "title"}}index{{end}} {{define "home"}}{{""}}{{end}} {{define "head"}}
+<link rel="stylesheet" href="/static/css/laptop.css" />
+<script src="/static/js/laptop.js" defer></script>
+{{end}} {{define "content"}}
+<header class="intro" id="top">
+	<h1>•*¨*•.¸¸♬ Next stop: uhm...</h1>
+	<p>Hi there! I'm <i>Poyo</i>.</p>
+	<p>Feel free to sit in front of me, there's no other available seats anyway.</p>
+</header>
 
-	<noscript>
-		<p>Either you are on really old hardware, or you're privacy-paranoid. Either way, I don't track who you are using JavaScript. Don't worry!</p>
-	</noscript>
+<noscript>
+	<p>Either you are on really old hardware, or you're privacy-paranoid. Either way, I don't track who you are using JavaScript. Don't worry!</p>
+</noscript>
 
-	<section id="about">
-		<h2>About me</h2>
-		<p>I love emailing my pen-pals, developing websites, reading and talking in English.</p>
-		<p>
-			I sometimes read the
-			<a href="https://en.wikipedia.org/wiki/MDN_Web_Docs" target="_blank" rel="noopener noreferrer">MDN Web Docs</a>
-			for fun, and learn about weird/obscure HTML tags. Such as
-			<code>&lt;meter&gt;</code>!
-		</p>
-		<p>
-			Can you believe this??
-			<meter min="0" max="100" value="69" aria-label="69 out of 100"></meter>
-			Not a single ounce of CSS
-			<small>(ignoring the browser's, ofc)</small>.
-		</p>
-		<p>When programming, I enjoy writing C, Go and TypeScript programs that I will never touch again.</p>
-	</section>
+<section id="about">
+	<h2>About me</h2>
+	<p>I love emailing my pen-pals, developing websites, reading and talking in English.</p>
+	<p>
+		I sometimes read the
+		<a href="https://en.wikipedia.org/wiki/MDN_Web_Docs" target="_blank" rel="noopener noreferrer">MDN Web Docs</a>
+		for fun, and learn about weird/obscure HTML tags. Such as
+		<code>&lt;meter&gt;</code>!
+	</p>
+	<p>
+		Can you believe this??
+		<meter min="0" max="100" value="69" aria-label="69 out of 100"></meter>
+		Not a single ounce of CSS
+		<small>(ignoring the browser's, ofc)</small>.
+	</p>
+	<p>When programming, I enjoy writing C, Go and TypeScript programs that I will never touch again.</p>
+</section>
 
-	<section id="writing">
-		<h2>My adventures</h2>
-		{{with Posts}}
-		<ul class="post-list">
-			{{range .}}<li><a href="/posts/{{.Filename}}.html">{{if .Frontmatter.Title}}{{.Frontmatter.Title}}{{else}}<i>Untitled rambling.</i>{{end}}</a></li>{{end}}
-		</ul>
-		{{else}}<p>No posts yet.</p>{{end}}
-	</section>
+<section id="writing">
+	<h2>My adventures</h2>
+	{{with Posts}}
+	<ul class="post-list">
+		{{range .}}
+		<li>
+			<a href="/posts/{{.Filename}}.html">{{if .Frontmatter.Title}}{{.Frontmatter.Title}}{{else}}<i>Untitled rambling.</i>{{end}}</a>
+		</li>
+		{{end}}
+	</ul>
+	{{else}}
+	<p>No posts yet.</p>
+	{{end}}
+</section>
 
-	<section id="laptop">
-	    <h2>Check out my laptop!</h2>
-	    <p>Try clicking on the stickers.</p>
-	    <div class="board">
-	    <img src="/static/img/thinkpad_stickers.png" alt="My sticker-covered laptop!">
-	    <svg viewBox="0 0 957 628" xmlns="http://www.w3.org/2000/svg">
-	        <polygon class="s" points="33,497 186,449 131,309 3,354 4,413" tabindex="0" role="button"
-	            aria-label="Docs or it didn&#39;t happen!" data-title="I got it from a friend who works at Readthedocs!"
-	            data-note="Origin is unsure, I picked it up after I quickly presentated Farga." data-link="" />
-	        <rect class="s" x="79" y="229" width="189" height="41" tabindex="0" role="button" aria-label="Radicle"
-	            data-title="Radicle" data-note="It&#39;s a decentralized Git forge." data-link="https://radicle.network" />
-	        <circle class="s" cx="228" cy="88" r="59" tabindex="0" role="button" aria-label="Permacomputing Barcelona"
-	            data-title="Permacomputing Barcelona" data-note="A sticker from my fellow permies!" data-link="https://permacomputing.barcelona" />
-	        <rect class="s" x="273" y="5" width="155" height="95" tabindex="0" role="button"
-	            aria-label="Open Source is People" data-title="Open Source is People"
-	            data-note="A sticker from the OSI picked up at the same place as the docs sticker." data-link="" />
-	        <circle class="s" cx="143" cy="114" r="38" tabindex="0" role="button" aria-label="Little NFC tag"
-	            data-title="Little NFC tag" data-note="Contains my website :3" data-link="" />
-	        <polygon class="s" points="276,104 489,88 484,68 546,66 554,129 284,156" tabindex="0" role="button"
-	            aria-label="Mozilla!" data-title="Mozilla!" data-note="Very cool people, given to me by a Mozilla employee."
-	            data-link="" />
-	        <polygon class="s" points="274,260 296,331 203,341 199,316 53,330 43,288 79,265 134,268" tabindex="0"
-	            role="button" aria-label="Otari.ai" data-title="Otari.ai"
-	            data-note="OpenRouter, but actually open (made by Mozilla.ai)" data-link="https://otari.ai" />
-	        <polygon class="s" points="283,264 429,251 431,202 383,177 383,209 361,196 273,189 236,222" tabindex="0"
-	            role="button" aria-label="High Seas" data-title="High Seas"
-	            data-note="My first Hack Club YSWS (You Ship, We Ship). Got me into backend programming!" data-link="" />
-	        <rect class="s" x="423" y="3" width="155" height="73" tabindex="0" role="button"
-	            aria-label="Viquipedia Catalana" data-title="Viquipedia Catalana"
-	            data-note="Gifted to me by the lords of the Catalan Wikipedia! (fun fact: Catalan was the first language to which Wikipedia was translated)"
-	            data-link="https://ca.wikipedia.org" />
-	        <polygon class="s" points="43,94 126,46 148,73 73,126" tabindex="0" role="button" aria-label="ThinkPad"
-	            data-title="ThinkPad" data-note="Fancy OEM sticker, the little dot blinks when sleeping or charging."
-	            data-link="" />
-	        <circle class="s" cx="771" cy="44" r="84" tabindex="0" role="button" aria-label="Wikipedia Globe"
-	            data-title="Wikipedia Globe" data-note="Generic Wikipedia sticker given to me by a Wikipedia editor."
-	            data-link="https://ca.wikipedia.org" />
-	        <rect class="s" x="666" y="106" width="113" height="118" tabindex="0" role="button"
-	            aria-label="Macondo Capybara" data-title="Macondo capybara"
-	            data-note="The mascot of Macondo, another Hack Club YSWS." data-link="https://macondo.hackclub.com" />
-	        <polygon class="s" points="41,293 6,283 6,203 129,198 124,231 78,231 78,270" tabindex="0" role="button"
-	            aria-label="Glory to Hack Club!" data-title="Glory to Hack Club!"
-	            data-note="One of the first stickers I ever got." data-link="https://hackclub.com" />
-	        <polygon class="s" points="548,69 554,128 589,124 588,148 654,143 703,93 698,1 583,6 583,69" tabindex="0"
-	            role="button" aria-label="Firefox fixing the internet" data-title="Firefox fixing the internet"
-	            data-note="Gifted to me by a friend. I originally rejected it but she made me change my mind."
-	            data-link="" />
-	        <circle class="s" cx="243" cy="153" r="21" tabindex="0" role="button" aria-label="Fedora" data-title="Fedora"
-	            data-note="I don&#39;t even like Fedora" data-link="" />
-	        <polygon class="s" points="16,55 84,13 113,50 38,90" tabindex="0" role="button" aria-label="Googly eyes"
-	            data-title="Googly eyes"
-	            data-note="Got them from a Zine-making workshop I did not attend. Michael was there!" data-link="" />
-	        <polygon class="s" points="36,92 71,131 99,109 104,139 143,161 113,204 78,209 41,194" tabindex="0" role="button"
-	            aria-label="My sticker!" data-title="My sticker!" data-note="Jon drew it for me a very long while ago. RIP."
-	            data-link="" />
-	        <polygon class="s" points="281,265 511,242 516,279 284,302" tabindex="0" role="button"
-	            aria-label="I &lt;3 the open web" data-title="I &lt;3 the open web" data-note="Basically me."
-	            data-link="" />
-	        <polygon class="s" points="321,196 336,150 583,131 586,175 424,195 376,176 379,201" tabindex="0" role="button"
-	            aria-label="AI X Design" data-title="AI X Design" data-note="Michael gave it to me." data-link="" />
-	        <polygon class="s"
-	            points="138,186 179,129 223,148 223,173 266,176 273,146 331,156 308,193 266,193 241,226 199,226 179,199"
-	            tabindex="0" role="button" aria-label="FSFe" data-title="FSFe"
-	            data-note="Free Software Foundation, Europe edition!" data-link="" />
-	        <polygon class="s" points="129,194 178,195 196,232 121,240" tabindex="0" role="button"
-	            aria-label="Little scared Heidi." data-title="Little scared Heidi."
-	            data-note="A raccoon who&#39;s a Hack Club mascot." data-link="https://hackclub.com" />
-	    </svg>
-	    <div class="tip" hidden></div>
-	    <div class="card" hidden><button aria-label="Close">&times;</button>
-	        <h3></h3>
-	        <p></p><a target="_blank" rel="noopener">Link</a>
-	    </div>
+<section id="laptop">
+	<h2>Check out my laptop!</h2>
+	<p>Try clicking on the stickers.</p>
+	<div class="board">
+		<img src="/static/img/thinkpad_stickers.png" alt="My sticker-covered laptop!" />
+		<svg viewBox="0 0 957 628" xmlns="http://www.w3.org/2000/svg">
+			<polygon
+				class="s"
+				points="33,497 186,449 131,309 3,354 4,413"
+				tabindex="0"
+				role="button"
+				aria-label="Docs or it didn&#39;t happen!"
+				data-title="I got it from a friend who works at Readthedocs!"
+				data-note="Origin is unsure, I picked it up after I quickly presentated Farga."
+				data-link=""
+			/>
+			<rect
+				class="s"
+				x="79"
+				y="229"
+				width="189"
+				height="41"
+				tabindex="0"
+				role="button"
+				aria-label="Radicle"
+				data-title="Radicle"
+				data-note="It&#39;s a decentralized Git forge."
+				data-link="https://radicle.network"
+			/>
+			<circle
+				class="s"
+				cx="228"
+				cy="88"
+				r="59"
+				tabindex="0"
+				role="button"
+				aria-label="Permacomputing Barcelona"
+				data-title="Permacomputing Barcelona"
+				data-note="A sticker from my fellow permies!"
+				data-link="https://permacomputing.barcelona"
+			/>
+			<rect
+				class="s"
+				x="273"
+				y="5"
+				width="155"
+				height="95"
+				tabindex="0"
+				role="button"
+				aria-label="Open Source is People"
+				data-title="Open Source is People"
+				data-note="A sticker from the OSI picked up at the same place as the docs sticker."
+				data-link=""
+			/>
+			<circle class="s" cx="143" cy="114" r="38" tabindex="0" role="button" aria-label="Little NFC tag" data-title="Little NFC tag" data-note="Contains my website :3" data-link="" />
+			<polygon
+				class="s"
+				points="276,104 489,88 484,68 546,66 554,129 284,156"
+				tabindex="0"
+				role="button"
+				aria-label="Mozilla!"
+				data-title="Mozilla!"
+				data-note="Very cool people, given to me by a Mozilla employee."
+				data-link=""
+			/>
+			<polygon
+				class="s"
+				points="274,260 296,331 203,341 199,316 53,330 43,288 79,265 134,268"
+				tabindex="0"
+				role="button"
+				aria-label="Otari.ai"
+				data-title="Otari.ai"
+				data-note="OpenRouter, but actually open (made by Mozilla.ai)"
+				data-link="https://otari.ai"
+			/>
+			<polygon
+				class="s"
+				points="283,264 429,251 431,202 383,177 383,209 361,196 273,189 236,222"
+				tabindex="0"
+				role="button"
+				aria-label="High Seas"
+				data-title="High Seas"
+				data-note="My first Hack Club YSWS (You Ship, We Ship). Got me into backend programming!"
+				data-link=""
+			/>
+			<rect
+				class="s"
+				x="423"
+				y="3"
+				width="155"
+				height="73"
+				tabindex="0"
+				role="button"
+				aria-label="Viquipedia Catalana"
+				data-title="Viquipedia Catalana"
+				data-note="Gifted to me by the lords of the Catalan Wikipedia! (fun fact: Catalan was the first language to which Wikipedia was translated)"
+				data-link="https://ca.wikipedia.org"
+			/>
+			<polygon
+				class="s"
+				points="43,94 126,46 148,73 73,126"
+				tabindex="0"
+				role="button"
+				aria-label="ThinkPad"
+				data-title="ThinkPad"
+				data-note="Fancy OEM sticker, the little dot blinks when sleeping or charging."
+				data-link=""
+			/>
+			<circle
+				class="s"
+				cx="771"
+				cy="44"
+				r="84"
+				tabindex="0"
+				role="button"
+				aria-label="Wikipedia Globe"
+				data-title="Wikipedia Globe"
+				data-note="Generic Wikipedia sticker given to me by a Wikipedia editor."
+				data-link="https://ca.wikipedia.org"
+			/>
+			<rect
+				class="s"
+				x="666"
+				y="106"
+				width="113"
+				height="118"
+				tabindex="0"
+				role="button"
+				aria-label="Macondo Capybara"
+				data-title="Macondo capybara"
+				data-note="The mascot of Macondo, another Hack Club YSWS."
+				data-link="https://macondo.hackclub.com"
+			/>
+			<polygon
+				class="s"
+				points="41,293 6,283 6,203 129,198 124,231 78,231 78,270"
+				tabindex="0"
+				role="button"
+				aria-label="Glory to Hack Club!"
+				data-title="Glory to Hack Club!"
+				data-note="One of the first stickers I ever got."
+				data-link="https://hackclub.com"
+			/>
+			<polygon
+				class="s"
+				points="548,69 554,128 589,124 588,148 654,143 703,93 698,1 583,6 583,69"
+				tabindex="0"
+				role="button"
+				aria-label="Firefox fixing the internet"
+				data-title="Firefox fixing the internet"
+				data-note="Gifted to me by a friend. I originally rejected it but she made me change my mind."
+				data-link=""
+			/>
+			<circle class="s" cx="243" cy="153" r="21" tabindex="0" role="button" aria-label="Fedora" data-title="Fedora" data-note="I don&#39;t even like Fedora" data-link="" />
+			<polygon
+				class="s"
+				points="16,55 84,13 113,50 38,90"
+				tabindex="0"
+				role="button"
+				aria-label="Googly eyes"
+				data-title="Googly eyes"
+				data-note="Got them from a Zine-making workshop I did not attend. Michael was there!"
+				data-link=""
+			/>
+			<polygon
+				class="s"
+				points="36,92 71,131 99,109 104,139 143,161 113,204 78,209 41,194"
+				tabindex="0"
+				role="button"
+				aria-label="My sticker!"
+				data-title="My sticker!"
+				data-note="Jon drew it for me a very long while ago. RIP."
+				data-link=""
+			/>
+			<polygon
+				class="s"
+				points="281,265 511,242 516,279 284,302"
+				tabindex="0"
+				role="button"
+				aria-label="I &lt;3 the open web"
+				data-title="I &lt;3 the open web"
+				data-note="Basically me."
+				data-link=""
+			/>
+			<polygon
+				class="s"
+				points="321,196 336,150 583,131 586,175 424,195 376,176 379,201"
+				tabindex="0"
+				role="button"
+				aria-label="AI X Design"
+				data-title="AI X Design"
+				data-note="Michael gave it to me."
+				data-link=""
+			/>
+			<polygon
+				class="s"
+				points="138,186 179,129 223,148 223,173 266,176 273,146 331,156 308,193 266,193 241,226 199,226 179,199"
+				tabindex="0"
+				role="button"
+				aria-label="FSFe"
+				data-title="FSFe"
+				data-note="Free Software Foundation, Europe edition!"
+				data-link=""
+			/>
+			<polygon
+				class="s"
+				points="129,194 178,195 196,232 121,240"
+				tabindex="0"
+				role="button"
+				aria-label="Little scared Heidi."
+				data-title="Little scared Heidi."
+				data-note="A raccoon who&#39;s a Hack Club mascot."
+				data-link="https://hackclub.com"
+			/>
+		</svg>
+		<div class="tip" hidden></div>
+		<div class="card" hidden>
+			<button aria-label="Close">&times;</button>
+			<h3></h3>
+			<p></p>
+			<a target="_blank" rel="noopener">Link</a>
+		</div>
 	</div>
+</section>
 
-	</section>
-
-	<section id="creations">
-		<h2>Artworks</h2>
-		<p>Here's a selection of my coolest artworks so far. <a href="/projects.html">More about my projects.</a></p>
-		<ul class="projects">
-			<li>
-				<p>
-					<a href="https://tangled.org/poy.ooo/farga" target="_blank" rel="noopener noreferrer"><strong>★ Farga</strong></a>
-					is a tiny Git forge. It's lightweight and has cool features (such as a Hackatime integration).
-					<a href="https://git.poy.ooo" target="_blank" rel="noopener noreferrer">Go check it out!</a>
-				</p>
-			</li>
-			<li>
-				<p>
-					<strong>★ Indieseas</strong> was an <i>indie web</i> search engine that indexed websites based on 88x31 button relations, preventing
-					corporate slop from getting indexed (ish).<br />At its peak, it had over 20k indexed buttons! I'm very proud of this project.
-				</p>
-			</li>
-			<li>
-				<p>
-					<strong>★ PoyoWeb</strong> was a static website hosting service. Even though it is now a joke, due to how bad it was, I learned so
-					many things from it.<br />It will always have a special place in my heart &lt;3
-				</p>
-			</li>
-			<li>
-				<p>
-					<a href="https://dofi.poy.ooo" target="_blank" rel="noopener noreferrer"><strong>★ Dofi</strong></a>
-					is a fantasy console I wrote in C using Raylib. It's very buggy but I did learn a lot! Pointers made sense from then onwards.
-				</p>
-			</li>
-			<li>
-				<p>
-					<a href="https://github.com/MrDaPoyo/get-rekt-video" target="_blank" rel="noopener noreferrer"><strong>★ GET REKT!!</strong></a>
-					lets you prank your friends. You send them a link, which returns a customized meme video with publicly available data that looks
-					dangerous.<br />Behind the scenes, it uses FFmpeg to overlay timed text over the meme matching its background song's BPM.
-				</p>
-			</li>
-			<li>
-				<p>
-					<a href="https://github.com/MrDaPoyo/pictoroom" target="_blank" rel="noopener noreferrer"><strong>★ Pictoroom</strong></a>
-					is a Pictochat clone that works online. Chat with your friends using little drawings.
-				</p>
-			</li>
-			<li>
-				<p>
-					<a href="https://tangled.org/poy.ooo/newtab-page" target="_blank" rel="noopener noreferrer"
-						><strong>★ Glass Jungle Launcher</strong></a
-					>
-					is a Firefox "new tab" replacement. It packs a Hackernews feed and a bookmarks search bar.
-				</p>
-			</li>
-		</ul>
-	</section>
-
-	<section id="bangers">
-		<h3>Poyo's curated <em>Certified Bangers</em>&trade; playlist</h3>
-		<ul>
-			<li>
-				<a target="_blank" href="https://youtu.be/GmG4X9PGOXs">Jon Lajoie - Everyday Normal Guy 2</a>
-				(10/10 - relatable)
-			</li>
-			<li>
-				<a target="_blank" href="https://youtu.be/qQzdAsjWGPg">Frank sinatra - My Way</a>
-				(9.9/10 - The blue-eyed man is at it again)
-			</li>
-			<li>
-				<a target="_blank" href="https://youtu.be/gkb7ZlLRfog">Injury Reserve - Three Man Weave</a>
-				(9.8/10 - masterpiece)
-			</li>
-			<li>
-				<a target="_blank" href="https://youtu.be/jrL_LzX5wv4">House of Pain - Jump Around</a>
-				(9.8/10 - it reminds me of MODNATION RACERS for some reason)
-			</li>
-			<li>
-				<a target="_blank" href="https://youtu.be/3YxaaGgTQYM">Evanescence - Bring Me To Life</a>
-				(9.8/10 - I LOVE IT WHEN THE BEAT DROPS)
-			</li>
-			<li>
-				<a target="_blank" href="https://youtu.be/7AjHIIjrC8E">Nujabes - F.I.L.O</a>
-				(9.7/10 - holy shit)
-			</li>
-			<li>
-				<a target="_blank" href="https://www.youtube.com/watch?v=xwtdhWltSIg">R.E.M - Losing My Religion</a>(9.7/10 - Did you know it's a
-				<a target="_blank" href="https://archive.is/20120629112031/http://www.nytimes.com/1991/03/13/arts/the-pop-life-122791.html"
-					>heartbreak song</a
-				>?)
-			</li>
-			<li>
-				<a target="_blank" href="https://www.youtube.com/watch?v=HR4HTtnKhjY"
-					>Mountain Brothers - Paperchase (9.7/10 - "f****** CEOs don't see my flow as a business opportunity" bar)</a
-				>
-			</li>
-			<li>
-				<a target="_blank" href="https://www.youtube.com/watch?v=TXYMMsoTMLQ">Willie Colón - ¿Oh que será?</a>
-				(9.6/10 - It's a beautiful song)
-			</li>
-			<li>
-				<a target="_blank" href="https://youtu.be/hrFdHVqgjYQ">Labi Siffre - My Song</a>
-				(9.6/10 - makes me cry on occasions)
-			</li>
-			<li>
-				<a target="_blank" href="https://www.youtube.com/watch?v=r8OipmKFDeM">Oasis - Don't Look Back In Anger.</a>
-				(9.6/10 - classic)
-			</li>
-			<li>
-				<a href="https://www.youtube.com/watch?v=B95OUKk7alM">Kanye West - Touch The Sky</a>
-				(Solid 9.5/10, the lyrics are pretty ingenius if you
-				<a href="https://genius.com/1523489">search them up</a>)
-			</li>
-			<li>
-				<a target="_blank" href="https://www.youtube.com/watch?v=FHItMKMGAjE">QoQinox - Homecoming but the beat is Chicago</a>
-				(9.2/10 - Hear me out)
-			</li>
-			<li>
-				<a target="_blank" href="https://youtu.be/NtBOTCiXkoQ">LG Lotus - Turn Me On (LOOPED) </a>
-				(9.3/10 - Best ringtone ever. It's a banger.)
-			</li>
-			<li>
-				<a target="_blank" href="https://youtu.be/ZAz3rnLGthg">Kanye West (not ye) - Flashing Lights</a>
-				(9.1/10 - <em>No comment</em>)
-			</li>
-			<li>
-				<a target="_blank" href="https://youtu.be/2Jr79SvSLJI">very cool tutorials - Trap Royalty</a>
-				(9/10 - This is how signing the delivery man's form with a crayon feels)
-			</li>
-			<li>
-				<a target="_blank" href="https://youtu.be/3JcmQONgXJM">Will Smith - Gettin' Jiggy Wit It</a>
-				(8.8/10 - damn, he got the rhymes)
-			</li>
-			<li>
-				<a target="_blank" href="https://youtu.be/vk6014HuxcE">JAY-Z - Empire State of Mind</a>
-				(8.7/10 - "in neew yooowk")
-			</li>
-			<li>
-				<a target="_blank" href="https://youtu.be/HuJOVEaOrmw">Hotel Ugly - Shut Up My Mom's Calling</a>
-				(8.6/10 - ring ring)
-			</li>
-		</ul>
-		<h4>Honorary mentions</h4>
-		<ul>
-			<li>
-				<a target="_blank" href="https://youtu.be/h4UqMyldS7Q">Ice Cube - It Was a Good Day</a>
-				(8.1/10 - it truly was a good day)
-			</li>
-			<li>
-				<a target="_blank" href="https://youtu.be/Ic5vxw3eijY">Estelle + Kanye West - American Boy</a>
-				(8/10)
-			</li>
-			<li>
-				<a target="_blank" href="https://youtu.be/9bZkp7q19f0">PSY - Gangnam Style</a>
-				(8/10 - ayyy sexy lady)
-			</li>
-			<li>
-				<a href="https://www.youtube.com/watch?v=k0ynTKJZirg">Masayoshi Takanaka - Brasilian Skies</a>
-				(It doesn't feel fair grading this song. It's GOOD! Period.)
-			</li>
-		</ul>
-	</section>
-
-	<section id="quotes">
-		<h2>My inevitable Wikipedia quotes section.</h2>
-		<blockquote>
-			<p>That makes no sense but eh, nobody could understand Oppenheimer either, so I respect it.</p>
-			<cite>- Poyo is a physicist.</cite>
-		</blockquote>
-		<blockquote>
-			<p>My cactus isn't moving. Is it dead? Its heartrate is spiking!!</p>
-			<cite>- Poyo is a medic.</cite>
-		</blockquote>
-		<blockquote>
-			<p>What is a house, but a bigger closet.</p>
-			<cite>- Poyo is a poet.</cite>
-		</blockquote>
-		<blockquote>
-			<small><em>context: a friend was complimenting my work</em></small>
-			<p>The glazing... I just ate a donut and it tastes the same.</p>
-			<cite>- Poyo is a food critic.</cite>
-		</blockquote>
-		<blockquote>
+<section id="creations">
+	<h2>Artworks</h2>
+	<p>
+		Here's a selection of my coolest artworks so far.
+		<a href="/projects.html">More about my projects.</a>
+	</p>
+	<ul class="projects">
+		<li>
 			<p>
-				Man sees keyboard, sits in front of it, types gibberish.<br />
-				A trillion men see keyboard, type gibberish.<br />
-				One of them wrote this bio.
+				<a href="https://tangled.org/poy.ooo/farga" target="_blank" rel="noopener noreferrer"><strong>★ Farga</strong></a>
+				is a tiny Git forge. It's lightweight and has cool features (such as a Hackatime integration).
+				<a href="https://git.poy.ooo" target="_blank" rel="noopener noreferrer">Go check it out!</a>
 			</p>
-			<cite>- Poyo is a mathematician.</cite>
-		</blockquote>
-		<blockquote>
-			<pre><code>console.log("I hate javascript")</code></pre>
-			<cite>- Poyo is a programmer.</cite>
-		</blockquote>
-	</section>
+		</li>
+		<li>
+			<p>
+				<strong>★ Indieseas</strong> was an <i>indie web</i> search engine that indexed websites based on 88x31 button relations, preventing corporate slop from getting indexed (ish).<br />At
+				its peak, it had over 20k indexed buttons! I'm very proud of this project.
+			</p>
+		</li>
+		<li>
+			<p>
+				<strong>★ PoyoWeb</strong> was a static website hosting service. Even though it is now a joke, due to how bad it was, I learned so many things from it.<br />It will always have a
+				special place in my heart &lt;3
+			</p>
+		</li>
+		<li>
+			<p>
+				<a href="https://dofi.poy.ooo" target="_blank" rel="noopener noreferrer"><strong>★ Dofi</strong></a>
+				is a fantasy console I wrote in C using Raylib. It's very buggy but I did learn a lot! Pointers made sense from then onwards.
+			</p>
+		</li>
+		<li>
+			<p>
+				<a href="https://github.com/MrDaPoyo/get-rekt-video" target="_blank" rel="noopener noreferrer"><strong>★ GET REKT!!</strong></a>
+				lets you prank your friends. You send them a link, which returns a customized meme video with publicly available data that looks dangerous.<br />Behind the scenes, it uses FFmpeg to
+				overlay timed text over the meme matching its background song's BPM.
+			</p>
+		</li>
+		<li>
+			<p>
+				<a href="https://github.com/MrDaPoyo/pictoroom" target="_blank" rel="noopener noreferrer"><strong>★ Pictoroom</strong></a>
+				is a Pictochat clone that works online. Chat with your friends using little drawings.
+			</p>
+		</li>
+		<li>
+			<p>
+				<a href="https://tangled.org/poy.ooo/newtab-page" target="_blank" rel="noopener noreferrer"><strong>★ Glass Jungle Launcher</strong></a>
+				is a Firefox "new tab" replacement. It packs a Hackernews feed and a bookmarks search bar.
+			</p>
+		</li>
+	</ul>
+</section>
 
-	<section id="contact">
-		<h2>Contact</h2>
-		<h3>"I want to talk to your manager."</h3>
+<section id="bangers">
+	<h2>Poyo's curated <em>Certified Bangers</em>&trade; playlist</h2>
+	<ul>
+		<li>
+			<a target="_blank" href="https://youtu.be/GmG4X9PGOXs">Jon Lajoie - Everyday Normal Guy 2</a>
+			(10/10 - relatable)
+		</li>
+		<li>
+			<a target="_blank" href="https://youtu.be/qQzdAsjWGPg">Frank sinatra - My Way</a>
+			(9.9/10 - The blue-eyed man is at it again)
+		</li>
+		<li>
+			<a target="_blank" href="https://youtu.be/gkb7ZlLRfog">Injury Reserve - Three Man Weave</a>
+			(9.8/10 - masterpiece)
+		</li>
+		<li>
+			<a target="_blank" href="https://youtu.be/jrL_LzX5wv4">House of Pain - Jump Around</a>
+			(9.8/10 - it reminds me of MODNATION RACERS for some reason)
+		</li>
+		<li>
+			<a target="_blank" href="https://youtu.be/3YxaaGgTQYM">Evanescence - Bring Me To Life</a>
+			(9.8/10 - I LOVE IT WHEN THE BEAT DROPS)
+		</li>
+		<li>
+			<a target="_blank" href="https://youtu.be/7AjHIIjrC8E">Nujabes - F.I.L.O</a>
+			(9.7/10 - holy shit)
+		</li>
+		<li>
+			<a target="_blank" href="https://www.youtube.com/watch?v=xwtdhWltSIg">R.E.M - Losing My Religion</a>(9.7/10 - Did you know it's a
+			<a target="_blank" href="https://archive.is/20120629112031/http://www.nytimes.com/1991/03/13/arts/the-pop-life-122791.html">heartbreak song</a>?)
+		</li>
+		<li>
+			<a target="_blank" href="https://www.youtube.com/watch?v=HR4HTtnKhjY">Mountain Brothers - Paperchase (9.7/10 - "f****** CEOs don't see my flow as a business opportunity" bar)</a>
+		</li>
+		<li>
+			<a target="_blank" href="https://www.youtube.com/watch?v=TXYMMsoTMLQ">Willie Colón - ¿Oh que será?</a>
+			(9.6/10 - It's a beautiful song)
+		</li>
+		<li>
+			<a target="_blank" href="https://youtu.be/hrFdHVqgjYQ">Labi Siffre - My Song</a>
+			(9.6/10 - makes me cry on occasions)
+		</li>
+		<li>
+			<a target="_blank" href="https://www.youtube.com/watch?v=r8OipmKFDeM">Oasis - Don't Look Back In Anger.</a>
+			(9.6/10 - classic)
+		</li>
+		<li>
+			<a href="https://www.youtube.com/watch?v=B95OUKk7alM">Kanye West - Touch The Sky</a>
+			(Solid 9.5/10, the lyrics are pretty ingenius if you
+			<a href="https://genius.com/1523489">search them up</a>)
+		</li>
+		<li>
+			<a target="_blank" href="https://www.youtube.com/watch?v=FHItMKMGAjE">QoQinox - Homecoming but the beat is Chicago</a>
+			(9.2/10 - Hear me out)
+		</li>
+		<li>
+			<a target="_blank" href="https://youtu.be/NtBOTCiXkoQ">LG Lotus - Turn Me On (LOOPED) </a>
+			(9.3/10 - Best ringtone ever. It's a banger.)
+		</li>
+		<li>
+			<a target="_blank" href="https://youtu.be/ZAz3rnLGthg">Kanye West (not ye) - Flashing Lights</a>
+			(9.1/10 - <em>No comment</em>)
+		</li>
+		<li>
+			<a target="_blank" href="https://youtu.be/2Jr79SvSLJI">very cool tutorials - Trap Royalty</a>
+			(9/10 - This is how signing the delivery man's form with a crayon feels)
+		</li>
+		<li>
+			<a target="_blank" href="https://youtu.be/3JcmQONgXJM">Will Smith - Gettin' Jiggy Wit It</a>
+			(8.8/10 - damn, he got the rhymes)
+		</li>
+		<li>
+			<a target="_blank" href="https://youtu.be/vk6014HuxcE">JAY-Z - Empire State of Mind</a>
+			(8.7/10 - "in neew yooowk")
+		</li>
+		<li>
+			<a target="_blank" href="https://youtu.be/HuJOVEaOrmw">Hotel Ugly - Shut Up My Mom's Calling</a>
+			(8.6/10 - ring ring)
+		</li>
+	</ul>
+	<h4>Honorary mentions</h4>
+	<ul>
+		<li>
+			<a target="_blank" href="https://youtu.be/h4UqMyldS7Q">Ice Cube - It Was a Good Day</a>
+			(8.1/10 - it truly was a good day)
+		</li>
+		<li>
+			<a target="_blank" href="https://youtu.be/Ic5vxw3eijY">Estelle + Kanye West - American Boy</a>
+			(8/10)
+		</li>
+		<li>
+			<a target="_blank" href="https://youtu.be/9bZkp7q19f0">PSY - Gangnam Style</a>
+			(8/10 - ayyy sexy lady)
+		</li>
+		<li>
+			<a href="https://www.youtube.com/watch?v=k0ynTKJZirg">Masayoshi Takanaka - Brasilian Skies</a>
+			(It doesn't feel fair grading this song. It's GOOD! Period.)
+		</li>
+	</ul>
+</section>
+
+<section id="quotes">
+	<h2>My inevitable Wikipedia quotes section.</h2>
+	<blockquote>
+		<p>That makes no sense but eh, nobody could understand Oppenheimer either, so I respect it.</p>
+		<cite>- Poyo is a physicist.</cite>
+	</blockquote>
+	<blockquote>
+		<p>My cactus isn't moving. Is it dead? Its heartrate is spiking!!</p>
+		<cite>- Poyo is a medic.</cite>
+	</blockquote>
+	<blockquote>
+		<p>What is a house, but a bigger closet.</p>
+		<cite>- Poyo is a poet.</cite>
+	</blockquote>
+	<blockquote>
+		<small><em>context: a friend was complimenting my work</em></small>
+		<p>The glazing... I just ate a donut and it tastes the same.</p>
+		<cite>- Poyo is a food critic.</cite>
+	</blockquote>
+	<blockquote>
 		<p>
-			Shoot me an email at <code>aifqewxiv@tsc.sss</code>. I love talking to people! (tip: the email is
-			<a href="https://en.wikipedia.org/wiki/Caesar_cipher" target="_blank" rel="noopener noreferrer">caesar ciphered</a>)
+			Man sees keyboard, sits in front of it, types gibberish.<br />
+			A trillion men see keyboard, type gibberish.<br />
+			One of them wrote this bio.
 		</p>
-	</section>
+		<cite>- Poyo is a mathematician.</cite>
+	</blockquote>
+	<blockquote>
+		<pre><code>console.log("I hate javascript")</code></pre>
+		<cite>- Poyo is a programmer.</cite>
+	</blockquote>
+</section>
 
-	<section id="hall-of-glory">
-		<h2>The most epic hall of glory</h2>
-		<p>People in this list have demonstrated their outstanding intellect by deciphering the little 88x31 button below.</p>
-		<ul>
-			<li><a href="https://xxxmelancholic.net/" target="_blank" rel="noopener noreferrer">Syrup</a>, the first of them all.</li>
-		</ul>
-		<p>You could be on this list too. I'll be waiting.</p>
-	</section>
+<section id="contact">
+	<h2>Contact</h2>
+	<p>
+		Shoot me an email at <code>aifqewxiv@tsc.sss</code>. I love talking to people! (tip: the email is
+		<a href="https://en.wikipedia.org/wiki/Caesar_cipher" target="_blank" rel="noopener noreferrer">caesar ciphered</a>)
+	</p>
+</section>
 
-	<section id="friends">
-		<h2>Friends and cool people</h2>
-		<p>
-			Link back to me! Hotlinking is okay, idc. BUT if you save the buttons yourself, you'll still preserve my memory if one day my site goes
-			down.
-		</p>
-		<div class="buttons">
-			<a href="https://poy.ooo/" target="_blank" rel="noopener noreferrer"
-				><img src="/static/img/buttons/button.png" width="88" height="31" alt="Poyo's button. Try to decipher it!"
-			/></a>
-			<a href="https://poy.ooo/" target="_blank" rel="noopener noreferrer"
-				><img src="/static/img/buttons/clouds.png" width="88" height="31" alt="Everything's okay"
-			/></a>
-			<a href="https://poy.ooo/" target="_blank" rel="noopener noreferrer"
-				><img src="/static/img/buttons/carl-is-a-cunt.png" width="88" height="31" alt="RIP Poyoweb"
-			/></a>
-		</div>
-		<p>
-			<small>I hid a message in the first button but I forgot what it was.</small>
-		</p>
+<section id="hall-of-glory">
+	<h2>The most epic hall of glory</h2>
+	<p>People in this list have demonstrated their outstanding intellect by deciphering the little 88x31 button below.</p>
+	<ul>
+		<li><a href="https://xxxmelancholic.net/" target="_blank" rel="noopener noreferrer">Syrup</a>, the first of them all.</li>
+	</ul>
+	<p>You could be on this list too. I'll be waiting.</p>
+</section>
 
-		<p>Below are the buttons of wonderful (or not) people I've gotten to meet (or not).</p>
-		<div class="buttons">
-			<a href="https://thesomething.uk/" target="_blank" rel="noopener noreferrer"
-				><img src="https://thesomething.uk/button.php" width="88" height="31" alt="thesomething.uk - very british"
-			/></a>
-			<a href="https://raccoonbutt.com/" target="_blank" rel="noopener noreferrer"
-				><img src="/static/img/buttons/raccoonbutt.gif" width="88" height="31" alt="raccoonbutt.com"
-			/></a>
-			<a href="https://metakabe.nekoweb.org/" target="_blank" rel="noopener noreferrer"
-				><img src="/static/img/buttons/kabebutton.gif" width="88" height="31" alt="Kabe!! :D" loading="lazy"
-					/></a>
-			<a href="https://chxshire22.com/" target="_blank" rel="noopener noreferrer"
-				><img src="/static/img/buttons/chxshire.png" width="88" height="31" alt="chxshire22 wsg" loading="lazy"
-			/></a>
-			<a href="https://nobo.bearblog.dev/" target="_blank" rel="noopener noreferrer"
-				><img src="/static/img/buttons/nobo-button.png" width="88" height="31" alt="Nobo" loading="lazy"
-			/></a>
-			<a href="https://jleuthardt.com" target="_blank" rel="noopener noreferrer"
-				><img src="/static/img/buttons/jace.png" width="88" height="31" alt="jleuthardt.com"
-			/></a>
-			<a href="https://dannarchy.com/" target="_blank" rel="noopener noreferrer"
-				><img src="/static/img/buttons/dannarchy.gif" width="88" height="31" alt="White bearded-wizard"
-			/></a>
-			<a href="https://github.com/aseprite/aseprite" target="_blank" rel="noopener noreferrer"
-				><img src="/static/img/buttons/aseprite.png" width="88" height="31" alt="Aseprite"
-			/></a>
-			<a href="https://zomboid.pro/" target="_blank" rel="noopener noreferrer"
-				><img src="/static/img/buttons/zomboid-pro.png" width="88" height="31" alt="Kepler."
-			/></a>
-			<a href="https://melankorin.net/" target="_blank" rel="noopener noreferrer"
-				><img src="/static/img/buttons/melankorin.gif" width="88" height="31" alt="Her website is insane"
-			/></a>
-			<a href="https://moosyu.github.io/" target="_blank" rel="noopener noreferrer"
-				><img src="/static/img/buttons/moosyu.png" width="88" height="31" alt="Moosyu goat."
-			/></a>
-			<a href="https://arpilmyroomim.neocities.org/" target="_blank" rel="noopener noreferrer"
-				><img src="/static/img/buttons/april.webp" width="88" height="31" alt="Shes awesome."
-			/></a>
-		</div>
-	</section>
+<section id="friends">
+	<h2>Friends and cool people</h2>
+	<p>Link back to me! Hotlinking is okay, idc. BUT if you save the buttons yourself, you'll still preserve my memory if one day my site goes down.</p>
+	<div class="buttons">
+		<a href="https://poy.ooo/" target="_blank" rel="noopener noreferrer"><img src="/static/img/buttons/button.png" width="88" height="31" alt="Poyo's button. Try to decipher it!" /></a>
+		<a href="https://poy.ooo/" target="_blank" rel="noopener noreferrer"><img src="/static/img/buttons/clouds.png" width="88" height="31" alt="Everything's okay" /></a>
+		<a href="https://poy.ooo/" target="_blank" rel="noopener noreferrer"><img src="/static/img/buttons/carl-is-a-cunt.png" width="88" height="31" alt="RIP Poyoweb" /></a>
+	</div>
+	<p>
+		<small>I hid a message in the first button but I forgot what it was.</small>
+	</p>
 
-	<section id="donate">
-		<h2>Get me a book</h2>
-		<p>
-			I like reading. However, I am very indecisive. I promise I will get a book of your choice and read it (unless it's too long), if you
-			<a href="https://ko-fi.com/poyo" target="_blank" rel="noopener noreferrer">drop a coin in the donation jar</a>.
-		</p>
-	</section>
+	<p>Below are the buttons of wonderful (or not) people I've gotten to meet (or not).</p>
+	<div class="buttons">
+		<a href="https://thesomething.uk/" target="_blank" rel="noopener noreferrer"><img src="https://thesomething.uk/button.php" width="88" height="31" alt="thesomething.uk - very british" /></a>
+		<a href="https://raccoonbutt.com/" target="_blank" rel="noopener noreferrer"><img src="/static/img/buttons/raccoonbutt.gif" width="88" height="31" alt="raccoonbutt.com" /></a>
+		<a href="https://metakabe.nekoweb.org/" target="_blank" rel="noopener noreferrer"><img src="/static/img/buttons/kabebutton.gif" width="88" height="31" alt="Kabe!! :D" loading="lazy" /></a>
+		<a href="https://chxshire22.com/" target="_blank" rel="noopener noreferrer"><img src="/static/img/buttons/chxshire.png" width="88" height="31" alt="chxshire22 wsg" loading="lazy" /></a>
+		<a href="https://nobo.bearblog.dev/" target="_blank" rel="noopener noreferrer"><img src="/static/img/buttons/nobo-button.png" width="88" height="31" alt="Nobo" loading="lazy" /></a>
+		<a href="https://jleuthardt.com" target="_blank" rel="noopener noreferrer"><img src="/static/img/buttons/jace.png" width="88" height="31" alt="jleuthardt.com" /></a>
+		<a href="https://dannarchy.com/" target="_blank" rel="noopener noreferrer"><img src="/static/img/buttons/dannarchy.gif" width="88" height="31" alt="White bearded-wizard" /></a>
+		<a href="https://github.com/aseprite/aseprite" target="_blank" rel="noopener noreferrer"><img src="/static/img/buttons/aseprite.png" width="88" height="31" alt="Aseprite" /></a>
+		<a href="https://zomboid.pro/" target="_blank" rel="noopener noreferrer"><img src="/static/img/buttons/zomboid-pro.png" width="88" height="31" alt="Kepler." /></a>
+		<a href="https://melankorin.net/" target="_blank" rel="noopener noreferrer"><img src="/static/img/buttons/melankorin.gif" width="88" height="31" alt="Her website is insane" /></a>
+		<a href="https://moosyu.github.io/" target="_blank" rel="noopener noreferrer"><img src="/static/img/buttons/moosyu.png" width="88" height="31" alt="Moosyu goat." /></a>
+		<a href="https://arpilmyroomim.neocities.org/" target="_blank" rel="noopener noreferrer"><img src="/static/img/buttons/april.webp" width="88" height="31" alt="Shes awesome." /></a>
+	</div>
+</section>
+
+<section id="donate">
+	<h2>Get me a book</h2>
+	<p>
+		I like reading. However, I am very indecisive. I promise I will get a book of your choice and read it (unless it's too long), if you
+		<a href="https://ko-fi.com/poyo" target="_blank" rel="noopener noreferrer">drop a coin in the donation jar</a>.
+	</p>
+</section>
 {{end}}
