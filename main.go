@@ -10,6 +10,8 @@ import (
 	"path"
 	"path/filepath"
 	"strings"
+
+	"github.com/pkg/browser"
 )
 
 const CONTENT_DIR = "./content"
@@ -64,7 +66,10 @@ func main() {
 			})
 			fmt.Println("!! Live preview enabled: watching content, templates and static.")
 		}
-		fmt.Printf("!! Serving website at http://localhost:%v\n", *portFlag)
+
+		url := fmt.Sprintf("http://localhost:%v", *portFlag)
+		browser.OpenURL(url)
+		fmt.Println("!! Serving website at", url)
 		log.Fatal(Serve(OUTPUT_DIR, *portFlag, reload))
 	}
 }
