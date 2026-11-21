@@ -162,7 +162,7 @@ func loadPosts(dir []os.DirEntry) ([]Post, error) {
 			continue
 		}
 
-		if err := RenderTemplate(t, funcMap, path.Join(OUTPUT_DIR, name+".html"), nil); err != nil {
+		if err := RenderTemplate(t, path.Join(OUTPUT_DIR, name+".html"), nil); err != nil {
 			log.Panic(err)
 		}
 	}
@@ -184,7 +184,7 @@ func loadPosts(dir []os.DirEntry) ([]Post, error) {
 		}
 
 		// render as html AND save to disk.
-		if err := RenderTemplate(templates[POST_TEMPLATE], funcMap, path.Join(postsPath, filenameNoExt)+".html", data); err != nil {
+		if err := RenderTemplate(templates[POST_TEMPLATE], path.Join(postsPath, filenameNoExt)+".html", data); err != nil {
 			log.Panic(err)
 		}
 	}

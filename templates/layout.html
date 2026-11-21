@@ -1,32 +1,55 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <title>~poy.ooo</title>
-    <meta name="description" content="When was the last time you laid down and watched the clouds pass by?">
-    <link rel="stylesheet" href="/static/css/styles.css">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta charset="UTF-8" />
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>{{block "title" .}}Home{{end}} / poyo .·*</title>
+	<meta name="author" content="Poyo" />
+	<meta name="description" content="just a train ride." />
+	<meta name="theme-color" content="#002b59" />
+	<link rel="icon" href="/static/img/coffee.webp" type="image/webp" />
+	<link rel="stylesheet" href="/static/css/base.css" />
+	<link rel="stylesheet" href="/static/css/styles.css" />
+	<script src="/static/js/train.js" defer></script>
+	{{block "head" .}}{{end}}
 </head>
-
 <body>
-    <noscript>Either you are on really old hardware, or you're privacy-paranoid. Either way, I don't track who you are using Javascript. Don't worry!</noscript>
-    <header>
-        <ul>
-            <li><a href="/">About</a></li>
-            <li><a href="/projects.html">Art</a></li>
-            <li><a href="/writing.html">Adventures</a></li>
-        </ul>
-        <div>
-            <h1>Poyo</h1>
-            <p id="random-quote">{{block "quote" .}}<i>I'm doing le thinking...</i>{{end}}</p>
-        </div>
-    </header>
-    <main>{{block "content" .}}{{end}}</main>
-    <footer>
-        <hr>
-        <p>2026 - AGPLv3</p>
-    </footer>
-</body>
+	{{define "home"}}/{{end}}
+	<div class="window">
+		<img src="/static/img/train/window.webp" alt="You're sitting on a train, looking out at the countryside." class="background" />
+		<video class="background train-video" muted loop playsinline aria-hidden="true" hidden data-src="/static/videos/train.mp4"></video>
+		<a class="passenger couple-chatting" href="{{template "home" .}}#friends" data-tooltip="Friends.">
+			<img src="/static/img/train/two_people_sitting.png" alt="Friends: a couple chatting about a book they read." class="person" />
+		</a>
+		<a class="passenger legs-crossed" href="{{template "home" .}}#about" data-tooltip="About.">
+			<img src="/static/img/train/sitting_crossed_legs.png" alt="About me: someone sitting with their legs crossed." class="person" />
+		</a>
+		<button class="train-toggle" type="button" hidden>Pause scenery</button>
+	</div>
 
+	<nav class="route" aria-label="Stops">
+		<span>Ask about...</span>
+		<a href="{{template "home" .}}#about">me?</a>
+		<a href="{{template "home" .}}#creations">my stuff?</a>
+		<a href="{{template "home" .}}#writing">my writing?</a>
+		<a href="{{template "home" .}}#bangers">my fav songs?</a>
+		<a href="{{template "home" .}}#quotes">my quotes?</a>
+		<a href="{{template "home" .}}#contact">reaching me?</a>
+		<a href="{{template "home" .}}#friends">my friends?</a>
+		<a href="{{template "home" .}}#donate">getting me a book!</a>
+	</nav>
+
+	<main class="page" tabindex="0">
+		{{block "content" .}}{{end}}
+		<footer>
+			<hr />
+			<div class="mug-line">
+				<img src="/static/img/coffee.webp" alt="A coffee mug a friend gifted me." width="40" height="40" />
+				<p>Check out this mug a friend gifted me.</p>
+			</div>
+			<p>Website licensed under the <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener noreferrer">AGPL v3 License</a>. Hand-typed because I love HTML.</p>
+			<p><a href="#top">↑ ARISE...</a></p>
+		</footer>
+	</main>
+</body>
 </html>

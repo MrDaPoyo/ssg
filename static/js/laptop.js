@@ -2,7 +2,7 @@ const board = document.querySelector('.board');
 const tip = board.querySelector('.tip'), card = board.querySelector('.card');
 
 function show(el) {
-    card.querySelector('h2').textContent = el.dataset.title || 'Untitled';
+    card.querySelector('h3').textContent = el.dataset.title || 'Untitled';
     card.querySelector('p').textContent = el.dataset.note;
     const a = card.querySelector('a');
     a.hidden = !el.dataset.link;

@@ -2,11 +2,11 @@ package main
 
 import (
 	"errors"
+	"html/template"
 	"log"
 	"os"
 	"path/filepath"
 	"strings"
-	"text/template"
 )
 
 const baseTemplate = "layout.html"
@@ -64,11 +64,11 @@ func LoadTemplates(dir string, funcMap template.FuncMap) (TemplateMap, error) {
 }
 
 // render and write a template to disk.
-func RenderTemplate(t *template.Template, funcMap template.FuncMap, outPath string, data any) error {
+func RenderTemplate(t *template.Template, outPath string, data any) error {
 	f, err := os.Create(outPath) // file
 	if err != nil {
 		return err
 	}
 	defer f.Close()
-	return t.Funcs(funcMap).Execute(f, data)
+	return t.Execute(f, data)
 }
