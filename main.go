@@ -25,6 +25,7 @@ const POSTS_URL_PATH = "posts"
 const DEFAULT_PORT = 8080
 
 func main() {
+	buildOnlyFlag := flag.Bool("build-only", false, "Generate the static website without loading the admin configuration or starting a server.")
 	newPasswordFlag := flag.String("set-password", "", "Sets the admin password and hashes it into the .env.")
 	serveFlag := flag.Bool("serve", false, "Serve the generated website at localhost. Set port with --port")
 	portFlag := flag.Uint("port", DEFAULT_PORT, "Port to serve the website at. If set, --serve is also assumed to be true.")
@@ -38,6 +39,11 @@ func main() {
 		fmt.Printf("Hashed your password. '%s'. DO NOT SHARE IT.\n", passwordHash)
 
 		os.Exit(0)
+	}
+
+	if *buildOnlyFlag {
+		Build()
+		return
 	}
 
 	env := LoadEnv()

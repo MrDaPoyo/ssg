@@ -1,0 +1,13 @@
+*
+!Dockerfile
+!go.mod
+!go.sum
+!*.go
+!content/
+!content/**
+!templates/
+!templates/**
+!static/
+!static/**
+# Legacy font collections are not referenced by the site.
+static/fonts/*.ttc
