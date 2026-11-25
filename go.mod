@@ -9,6 +9,6 @@ require (
 )
 
 require (
-	github.com/pkg/browser v0.0.0-20240102092130-5ac0b6a4141c // indirect
+	github.com/pkg/browser v0.0.0-20240102092130-5ac0b6a4141c
 	golang.org/x/sys v0.49.0 // indirect
 )

@@ -41,7 +41,7 @@ func ServeStatus(env EnvVars) {
 		case http.MethodGet:
 			status, err := ReadStatus()
 			if err != nil {
-				http.Error(w, "Status 500 -  Whoops!", http.StatusInternalServerError)
+				http.Error(w, "500 Whoops!", http.StatusInternalServerError)
 				return
 			}
 
@@ -51,9 +51,13 @@ func ServeStatus(env EnvVars) {
 		case http.MethodPost:
 			var data SetStatusBody
 
+			if env.PasswordHash == nil {
+				io.WriteString(w, "You need to set a password with -set-password")
+			}
+
 			err := json.NewDecoder(r.Body).Decode(&data)
 			if err != nil || data.Status == "" || data.Password == "" {
-				http.Error(w, "Status 400 - Bad request!", http.StatusBadRequest)
+				http.Error(w, "400 Bad request!", http.StatusBadRequest)
 				return
 			}
 
@@ -70,6 +74,8 @@ func ServeStatus(env EnvVars) {
 				w.WriteHeader(http.StatusUnauthorized)
 				io.WriteString(w, "Something went wrong. :(\n")
 			}
+		default:
+			http.Error(w, "405 Wrong method: use either GET or POST", http.StatusMethodNotAllowed)
 		}
 	})
 }
