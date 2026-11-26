@@ -42,7 +42,7 @@ func main() {
 		status = strings.TrimSuffix(status, "\"")
 		status = strings.TrimPrefix(status, "\"")
 
-		fmt.Printf("Update status to: \"%s\"? [Y/n]", status)
+		fmt.Printf("Update status to: \"%s\"? [Y/n] ", status)
 
 		reader := bufio.NewReader(os.Stdin)
 		response, err := reader.ReadString('\n')
