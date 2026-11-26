@@ -17,7 +17,7 @@ Licensed under AGPLv3. <3
 - `_dist` is the final output. A folder containing the static website inside. 
 
 ## Container deployment
-The `Dockerfile` builds the site with `go run . --build-only` without a `.env` file and serves only the generated files on port 8080. On Sentinel, sync the CMS source to `~/docker/cms`, then rebuild and recreate just the `poy-site` service:
+The `Dockerfile` sanity-checks the build with `go run . --build-only`, compiles a static binary and runs it with `--serve --port 8080` as a non-root user, so the site and the `/status.txt` server are both served by the app. The container needs `PASSWORD_HASH` at runtime (set it as an environment variable or mount a `.env`), and `status.txt` should live on a volume to persist status updates. On Sentinel, sync the CMS source to `~/docker/cms`, then rebuild and recreate just the `poy-site` service:
 
 ```sh
 cd ~/docker

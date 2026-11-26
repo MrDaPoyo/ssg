@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"fmt"
 	"net/http"
+	"os"
 	"strings"
 	"sync"
 )
@@ -116,8 +117,13 @@ func injectLiveReload(next http.Handler) http.Handler {
 	})
 }
 
-// serves a folder at localhost. If reload is non-nil, pages get a live reload script.
+// serves a folder at localhost (or HOST, e.g. 0.0.0.0 inside Docker).
+// if reload is non-nil, pages get a live reload script.
 func Serve(root string, port uint, reload *Reloader, env EnvVars) error {
+	host := os.Getenv("HOST")
+	if host == "" {
+		host = "127.0.0.1"
+	}
 	mux := http.NewServeMux()
 	var files http.Handler = http.FileServer(http.Dir(root))
 	if reload != nil {
@@ -128,5 +134,5 @@ func Serve(root string, port uint, reload *Reloader, env EnvVars) error {
 	mux.HandleFunc("/status.txt", func(w http.ResponseWriter, r *http.Request) {
 		StatusHandler(w, r, env)
 	})
-	return http.ListenAndServe(fmt.Sprintf("127.0.0.1:%v", port), mux)
+	return http.ListenAndServe(fmt.Sprintf("%s:%v", host, port), mux)
 }
