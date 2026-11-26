@@ -117,7 +117,7 @@ func injectLiveReload(next http.Handler) http.Handler {
 }
 
 // serves a folder at localhost. If reload is non-nil, pages get a live reload script.
-func Serve(root string, port uint, reload *Reloader) error {
+func Serve(root string, port uint, reload *Reloader, env EnvVars) error {
 	mux := http.NewServeMux()
 	var files http.Handler = http.FileServer(http.Dir(root))
 	if reload != nil {
@@ -125,5 +125,8 @@ func Serve(root string, port uint, reload *Reloader) error {
 		files = injectLiveReload(files)
 	}
 	mux.Handle("/", files)
+	mux.HandleFunc("/status.txt", func(w http.ResponseWriter, r *http.Request) {
+		StatusHandler(w, r, env)
+	})
 	return http.ListenAndServe(fmt.Sprintf("127.0.0.1:%v", port), mux)
 }

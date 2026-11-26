@@ -25,9 +25,9 @@ const POSTS_URL_PATH = "posts"
 const DEFAULT_PORT = 8080
 
 func main() {
-	buildOnlyFlag := flag.Bool("build-only", false, "Generate the static website without loading the admin configuration or starting a server.")
+	buildOnlyFlag := flag.Bool("build-only", false, "Generate the static website.")
 	newPasswordFlag := flag.String("set-password", "", "Sets the admin password and hashes it into the .env.")
-	serveFlag := flag.Bool("serve", false, "Serve the generated website at localhost. Set port with --port")
+	serveFlag := flag.Bool("serve", false, "Serve the generated website + status server at localhost. Set port with --port")
 	portFlag := flag.Uint("port", DEFAULT_PORT, "Port to serve the website at. If set, --serve is also assumed to be true.")
 	liveFlag := flag.Bool("live", false, "Live preview: serve the website, rebuild on file changes and auto-reload the browser. Implies --serve.")
 	flag.Parse()
@@ -76,7 +76,7 @@ func main() {
 		url := fmt.Sprintf("http://localhost:%v", *portFlag)
 		browser.OpenURL(url)
 		fmt.Println("!! Serving website at", url)
-		log.Fatal(Serve(OUTPUT_DIR, *portFlag, reload))
+		log.Fatal(Serve(OUTPUT_DIR, *portFlag, reload, env))
 	}
 }
 

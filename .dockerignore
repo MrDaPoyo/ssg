@@ -9,5 +9,6 @@
 !templates/**
 !static/
 !static/**
+!status.txt
 # Legacy font collections are not referenced by the site.
 static/fonts/*.ttc
