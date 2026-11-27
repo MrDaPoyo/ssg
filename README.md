@@ -1,5 +1,5 @@
-# PoyoSSG v2.
-This repo contains the SSG powering my personal website. It opens the user's browser after generating the site.
+# Website
+This repo contains the SSG powering my personal website, and the `status.txt`-based status server + CLI. It opens the user's browser after generating the site.
 Licensed under AGPLv3. <3
 
 ![screenshot of the live website](screenshot.png)
@@ -48,6 +48,9 @@ blah *blah* **blah**
 ## Todo:
 - [ ] Per-post password.
 - [x] Layouts.
+- [x] Status:
+    - [x] Serve.
+    - [x] CLI utility.
 - [x] Pages.
     - [x] Interactive view of my laptop's stickers.
 - Posts:
