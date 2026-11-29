@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"log"
+	"math/rand"
 	"net/http"
 	"os"
 	"path"
@@ -15,17 +16,17 @@ import (
 	"github.com/joho/godotenv"
 )
 
-const CONF_FILE = ".config/status/config.env" // from home
 const CONF_PASS = "PASSWORD"
 const CONF_URL = "ENDPOINT"
+
+var HOME_PATH, _ = os.UserHomeDir()
+var ENV_PATH = path.Join(HOME_PATH, ".config/status/config.env")
+var FRIENDS_PATH = path.Join(HOME_PATH, ".config/status/friends.txt")
 
 func main() {
 	args := os.Args
 
-	homePath, _ := os.UserHomeDir()
-	envPath := path.Join(homePath, CONF_FILE)
-
-	err := godotenv.Load(envPath)
+	err := godotenv.Load(ENV_PATH)
 	password := os.Getenv(CONF_PASS)
 	url := os.Getenv(filepath.Clean(CONF_URL))
 
@@ -81,6 +82,23 @@ func main() {
 			return
 		}
 	} else {
-		fmt.Println("Can't set an empty status!")
+		// ran just "status"
+		friends := FindFriends()
+		if len(friends) == 0 {
+			fmt.Println("Add friends to your status.txt to view their statuses.")
+		} else {
+			// pick a random friend
+			selectedFriend := friends[rand.Intn(len(friends))]
+			status, code, err := selectedFriend.Status()
+			if err != nil {
+				fmt.Printf("Couldn't grab %s's status: %v\n", selectedFriend.Name, err)
+			} else {
+				if code == http.StatusOK {
+					fmt.Printf("[%s]: %s\n", selectedFriend.Name, status)
+				} else {
+					fmt.Printf("[%s - %v]: %s\n", selectedFriend.Name, code, status)
+				}
+			}
+		}
 	}
 }
