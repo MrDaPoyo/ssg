@@ -36,7 +36,7 @@ func (f Friend) Status() (string, int, error) {
 
 	bodyBytes, err := io.ReadAll(resp.Body)
 	if err != nil {
-		fmt.Printf("Couldn't read %s: %s\n", f.URL, err)
+		fmt.Printf("Couldn't read %v!!: %s\n", f.URL, err)
 		return "", resp.StatusCode, err
 	}
 
