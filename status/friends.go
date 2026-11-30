@@ -40,7 +40,7 @@ func (f Friend) Status() (string, int, error) {
 		return "", resp.StatusCode, err
 	}
 
-	return string(bodyBytes), resp.StatusCode, err
+	return strings.TrimRight(string(bodyBytes), "\n"), resp.StatusCode, err
 }
 
 // reads friends.txt, parses the URLs and returns a slice of em.
