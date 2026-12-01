@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en">
+
 <head>
 	<meta charset="utf-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -10,21 +11,28 @@
 	<link rel="icon" href="/static/img/coffee.webp" type="image/webp" />
 	<link rel="stylesheet" href="/static/css/base.css" />
 	<link rel="stylesheet" href="/static/css/styles.css" />
-	<script src="/static/js/train.js" defer></script>
+	<script src="/static/js/status.js" defer></script>
 	{{block "head" .}}{{end}}
 </head>
+
 <body>
 	{{define "home"}}/{{end}}
 	<div class="window">
-		<img src="/static/img/train/window.webp" alt="You're sitting on a train, looking out at the countryside." class="background" />
-		<video class="background train-video" muted loop playsinline aria-hidden="true" hidden data-src="/static/videos/train.mp4"></video>
+		<img src="/static/img/train/window.webp" alt="You're sitting on a train, looking out at the countryside."
+			class="background" />
+		<video class="background train-video" muted loop autoplay src="/static/videos/train.mp4"></video>
 		<a class="passenger couple-chatting" href="{{template "home" .}}#friends" data-tooltip="Friends.">
-			<img src="/static/img/train/two_people_sitting.png" alt="Friends: a couple chatting about a book they read." class="person" />
+			<img src="/static/img/train/two_people_sitting.png" alt="Friends: a couple chatting about a book they read."
+				class="person" />
 		</a>
 		<a class="passenger legs-crossed" href="{{template "home" .}}#about" data-tooltip="About.">
-			<img src="/static/img/train/sitting_crossed_legs.png" alt="About me: someone sitting with their legs crossed." class="person" />
+			<img src="/static/img/train/sitting_crossed_legs.png"
+				alt="About me: someone sitting with their legs crossed." class="person" />
 		</a>
-		<button class="train-toggle" type="button" hidden>Pause scenery</button>
+		<fieldset id="status-container" hidden>
+			<legend>Thinking...</legend>
+			<span id="status"></span>
+		</fieldset>
 	</div>
 
 	<nav class="route" aria-label="Stops">
@@ -47,9 +55,11 @@
 				<img src="/static/img/coffee.webp" alt="A coffee mug a friend gifted me." width="40" height="40" />
 				<p>Check out this mug a friend gifted me.</p>
 			</div>
-			<p>Website licensed under the <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener noreferrer">AGPL v3 License</a>. Hand-typed because I love HTML.</p>
+			<p>Website licensed under the <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank"
+					rel="noopener noreferrer">AGPL v3 License</a>. Hand-typed because I love HTML.</p>
 			<p><a href="#top">↑ ARISE...</a></p>
 		</footer>
 	</main>
 </body>
+
 </html>
