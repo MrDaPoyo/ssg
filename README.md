@@ -1,4 +1,4 @@
-# Website
+# Mein website
 This repo contains the SSG powering my personal website, and the `status.txt`-based status server + CLI. It opens the user's browser after generating the site.
 Licensed under AGPLv3. <3
 
