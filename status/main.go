@@ -9,9 +9,11 @@ import (
 	"math/rand"
 	"net/http"
 	"os"
+	"os/exec"
 	"path"
 	"path/filepath"
 	"strings"
+	"syscall"
 
 	"github.com/joho/godotenv"
 )
@@ -34,6 +36,12 @@ func main() {
 		fmt.Println("Missing required env args. Check your config file at \"~/.config/status/config.env\"!")
 		fmt.Println(err)
 		os.Exit(1)
+	}
+
+	// detached half of the non-blocking status view
+	if len(args) >= 4 && args[1] == "--bg-status" {
+		runBgStatus(args[2], args[3])
+		return
 	}
 
 	if len(args) >= 2 { // args includes the executable
@@ -86,19 +94,39 @@ func main() {
 		friends := FindFriends()
 		if len(friends) == 0 {
 			fmt.Println("Add friends to your status.txt to view their statuses.")
-		} else {
-			// pick a random friend
-			selectedFriend := friends[rand.Intn(len(friends))]
-			status, code, err := selectedFriend.Status()
-			if err != nil {
-				fmt.Printf("Couldn't grab %s's status: %v\n", selectedFriend.Name, err)
-			} else {
-				if code == http.StatusOK {
-					fmt.Printf("[%s]: %s\n", selectedFriend.Name, status)
-				} else {
-					fmt.Printf("[%s - %v]: %s\n", selectedFriend.Name, code, status)
-				}
-			}
+			return
+		}
+
+		// pick a random friend
+		selectedFriend := friends[rand.Intn(len(friends))]
+
+		if !stdoutIsTTY() {
+			fmt.Println(statusLine(selectedFriend))
+			return
+		}
+
+		fmt.Printf("[%s] fetching status...\n", selectedFriend.Name)
+
+		tty, err := os.OpenFile("/dev/tty", os.O_WRONLY, 0)
+		if err != nil {
+			fmt.Printf("\x1b[1A\r\x1b[2K%s\n", statusLine(selectedFriend)) // blocking fallback
+			return
+		}
+		defer tty.Close()
+
+		self, err := os.Executable()
+		if err != nil {
+			self = os.Args[0]
+		}
+
+		cmd := exec.Command(self, "--bg-status", selectedFriend.Name, selectedFriend.URL.String())
+		cmd.Stdout = tty
+		cmd.Stderr = tty
+
+		cmd.SysProcAttr = &syscall.SysProcAttr{Setsid: true}
+
+		if err := cmd.Start(); err != nil {
+			fmt.Printf("\x1b[1A\r\x1b[2K%s\n", statusLine(selectedFriend))
 		}
 	}
 }
