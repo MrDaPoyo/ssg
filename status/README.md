@@ -1,5 +1,5 @@
 # Status helper.
-Contains the code for the `status` cli utility to set a status.
+Contains the code for the `status` cli utility to set a status. Supports status.cafe (status.cafe/users/{user}/status.json).
 
 ## Usage.
 - To get your friends' statuses, run `status`

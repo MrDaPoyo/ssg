@@ -1,6 +1,7 @@
 package main
 
 import (
+	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
@@ -38,6 +39,14 @@ func (f Friend) Status() (string, int, error) {
 	if err != nil {
 		fmt.Printf("Couldn't read %v!!: %s\n", f.URL, err)
 		return "", resp.StatusCode, err
+	}
+
+	if f.URL.Hostname() == "status.cafe" {
+		var res struct {
+			Status string `json:"content"`
+		}
+		json.Unmarshal(bodyBytes, &res)
+		return res.Status, resp.StatusCode, nil
 	}
 
 	return strings.TrimRight(string(bodyBytes), "\n"), resp.StatusCode, err
